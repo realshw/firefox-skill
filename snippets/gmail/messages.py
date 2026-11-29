@@ -1,12 +1,13 @@
 """Read a Gmail search result, open one conversation, and reply to it."""
 
+import re
 import time
 from urllib.parse import quote
 
 exec(open("snippets/common/site_tab.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
-GMAIL_BASE = "https://mail.google.com/mail/u/0/"
+GMAIL_BASE = "https://mail.google.com/mail/u/%s/"
 
 # A row carries its subject in .y6; rows of the list Gmail navigated away from stay in the DOM, hidden.
 _GMAIL_ROWS_JS = """
@@ -31,16 +32,23 @@ return {to: to, subject: subj, visible: [...document.querySelectorAll('span[emai
 """
 
 
+def _gmail_account(driver):
+    match = re.search(r"/mail/u/(\d+)/", driver.current_url or "")
+    return match.group(1) if match else "0"
+
+
 def gmail_search(driver, query, timeout=25):
     """Rows of a Gmail search as {index, sender, subject, snippet}, index counting every tr.zA on the page.
 
     Gmail keeps the list it navigated away from in the DOM at zero height, so a bare `tr.zA` query answers
     with the inbox while the search result is one row among nineteen: rows are filtered by their rect here,
     and the index stays a position in driver.find_elements("tr.zA") for gmail_open(). Confirmed on
-    "newer_than:2h subject:CONFIRM": 20 rows in the DOM, 1 of them displayed.
+    "newer_than:2h subject:CONFIRM": 20 rows in the DOM, 1 of them displayed. The search runs in the
+    account of the tab the session is on: a hardcoded /u/0/ once answered a two-account check with the
+    sender's own copy of the mail, which reads exactly like a delivery.
     """
     site_tab(driver, "mail.google.com")
-    driver.get(GMAIL_BASE + "#search/" + quote(query))
+    driver.get(GMAIL_BASE % _gmail_account(driver) + "#search/" + quote(query))
     shown = "[...document.querySelectorAll('tr.zA')].some(t => t.getBoundingClientRect().height > 0)"
     wait_js(driver, shown, timeout=timeout)
     for _ in range(3):  # the result set can be swapped in after the first rows appear
