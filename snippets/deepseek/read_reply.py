@@ -5,6 +5,7 @@ import os
 import tempfile
 import time
 
+exec(open("snippets/common/save_text.py").read())
 exec(open("snippets/common/wait_js.py").read())
 exec(open("snippets/common/wait_stable.py").read())
 
@@ -77,7 +78,6 @@ def deepseek_read_reply(driver, since=0.0):
         print("REPLY nothing to read (no reply appeared in %ds) - skipping stability wait" % grace)
         text = ""
     if text:
-        open(DEEPSEEK_REPLY_PATH, 'w', encoding='utf-8').write(text)
-        print("SAVED: %s (%d chars)" % (DEEPSEEK_REPLY_PATH, len(text)))
+        save_text(text, DEEPSEEK_REPLY_PATH)
     else:
         print("NOTHING SAVED: no reply text")

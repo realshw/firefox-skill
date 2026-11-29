@@ -1,9 +1,9 @@
 """Read a file out of a GitHub repo as plain text, or save it to disk."""
 
 import os
-import tempfile
 import time
 
+exec(open("snippets/common/save_text.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
 
@@ -56,10 +56,7 @@ def github_save_file(driver, slug, path, ref='HEAD', out_path=None):
     if not text:
         print("SAVE_FAILED: nothing to write")
         return ''
-    out_path = out_path or os.path.join(tempfile.gettempdir(), os.path.basename(path.rstrip('/')) or 'github_file')
-    with open(out_path, "w") as f:
-        f.write(text)
-    print("SAVED:", out_path, "(" + str(len(text)) + " chars, " + (ctype or '?') + ")")
+    out_path = save_text(text, out_path, os.path.basename(path.rstrip('/')) or 'github_file', note=ctype or '?')
     return text
 
 

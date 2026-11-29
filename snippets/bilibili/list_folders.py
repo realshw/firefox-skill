@@ -5,6 +5,7 @@ import os
 import tempfile
 
 exec(open("snippets/bilibili/api.py").read())
+exec(open("snippets/common/save_text.py").read())
 
 BILIBILI_OUT_PATH = os.path.join(tempfile.gettempdir(), 'bili_folders.json')
 
@@ -20,14 +21,12 @@ def bilibili_list_folders(driver):
         'count': f['media_count'],
         'attr': f['attr']
     } for f in bilibili_read_fav_folders(driver)]
-    json.dump({
+    save_text(json.dumps({
         'uid': bilibili_get_uid(driver),
         'folders': summary
-    },
-              open(BILIBILI_OUT_PATH, 'w'),
-              ensure_ascii=False,
-              indent=1)
-    print('SAVED', len(summary), 'folders ->', BILIBILI_OUT_PATH)
+    }, ensure_ascii=False, indent=1),
+              BILIBILI_OUT_PATH,
+              note='%d folders' % len(summary))
     for f in summary:
         print(f['id'], f['title'], f['count'], 'attr=%d' % f['attr'])
     return summary

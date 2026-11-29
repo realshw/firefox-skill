@@ -2,14 +2,14 @@
 
 import re
 
+exec(open("snippets/common/save_text.py").read())
+
 
 def page_text(driver, out_path=None):
     """innerText of the current page, optionally cached to out_path."""
     t = driver.execute_script("return document.body.innerText")
     if out_path:
-        with open(out_path, "w") as f:
-            f.write(t)
-        print("SAVED:", out_path, "(" + str(len(t)) + " chars)")
+        save_text(t, out_path)
     return t
 
 

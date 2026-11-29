@@ -3,6 +3,7 @@
 import os
 
 exec(open("snippets/common/goto.py").read())
+exec(open("snippets/common/save_text.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
 GITLAB_BOT_TEXT = "not a bot"
@@ -43,9 +44,7 @@ def gitlab_read_file(driver, project, path, ref="main", out_path=None, host="git
         return ""
     if out_path:
         os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
-        with open(out_path, "w") as f:
-            f.write(text + "\n")
-        print("SAVED:", out_path)
+        save_text(text + "\n", out_path)
     print("FILE:", project.strip("/") + "/" + path + " @" + ref, "->", len(text), "chars", "(" + (ctype or "?") + ")")
     if preview:
         print(text[:preview])
