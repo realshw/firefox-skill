@@ -33,7 +33,6 @@ description: >-
 - One namespace for every snippet and block.
 - Nothing in `snippets/<site>/` fits? Send a block of your own to that same REPL.
 - Read the summary the block prints rather than re-reading the page.
-- Exceptions print one `Type: message` line and exit 1; the traceback is dropped, so re-run the block with `traceback.print_exc()`.
 - The pane runs one block at a time: a block sent while one is still running is refused, not queued.
 - tmux refuses a block over ~16 KiB; split it.
 
