@@ -26,17 +26,22 @@ description: >-
 
 ## Exec: one block at a time
 
-- `scripts/exec.py` feeds one block on stdin to the live REPL in tmux window `cowork:firefox`.
+- `scripts/exec.py` reads one block on stdin, and types it into the live REPL in tmux window `cowork:firefox`.
 - The REPL keeps `driver` alive from block to block.
-- The `COWORK_TARGET` environment variable names the tmux window a block is sent to.
-- The `COWORK_TIMEOUT` environment variable is how long `scripts/exec.py` waits for that block, in seconds.
-- Load a snippet into the block with `exec(open("snippets/<site>/<file>.py").read())`.
+- `COWORK_TARGET` names the window; `COWORK_TIMEOUT` is how long a block may take, in seconds (600 by default).
+- The block runs at the skill root, so `exec(open("snippets/<site>/<file>.py").read())` finds its file.
 - One namespace for every snippet and block.
 - Nothing in `snippets/<site>/` fits? Send a block of your own to that same REPL.
 - Read the summary the block prints rather than re-reading the page.
-- Wait on a condition; a tick, a backoff or a pause between calls may be a duration, a page's readiness may not.
-- Predicate to poll: [`wait_js()`](snippets/common/wait_js.py).
+- Exceptions print one `Type: message` line and exit 1; the traceback is dropped, so re-run the block with `traceback.print_exc()`.
+- The pane runs one block at a time: a block sent while one is still running is refused, not queued.
+- tmux refuses a block over ~16 KiB; split it.
+
+### Waiting
+
+- Wait on a condition, never on a duration: [`wait_js()`](snippets/common/wait_js.py).
 - Value that must settle: [`wait_js_stable()` / `wait_text_stable()`](snippets/common/wait_stable.py).
+- Between calls a pause may be a duration; a page's readiness may not.
 
 ### Handling the driver
 
@@ -46,7 +51,8 @@ description: >-
 
 ### Respecting the tabs
 
-- Call [`site_tab()`](snippets/common/site_tab.py) before `driver.get()`.
+- Call [`site_tab()`](snippets/common/site_tab.py) before `driver.get()`: it reuses the tab already on the site, and opens one otherwise.
+- `site` is a fragment of the url: `"github.com"` takes any github tab, `"//archlinux.org/"` leaves the wiki alone.
 - Snippet API calls need a loaded page on the site.
 - Send a `curl`/`wget` request as a `fetch` from that page.
 
@@ -67,9 +73,9 @@ description: >-
 
 - Unsure about a fact? Search first: [`bing_search()`](snippets/bing/search.py).
 - Read the results; do not compose the answer from recall.
-- Cite the page each fact came from in your reply.
+- Name the page, url and all, beside the fact it backs.
 
-## Miscellaneous
+## Conventions
 
 - Edits on a snippet take effect on the next block that loads it; nothing needs reloading.
 - Format Python with `yapf -i`, pinned to 120 columns (`.style.yapf`).
@@ -77,7 +83,7 @@ description: >-
 
 ## Examples
 
-Ask what is already there, one path at a time:
+Check what is already there, one path at a time:
 
 ```bash
 scripts/help.py snippets
