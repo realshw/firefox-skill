@@ -1,21 +1,32 @@
-"""Move the session to a tab on the given site before a snippet navigates it."""
+"""Keep the session on a tab on the url's host before a snippet loads that url."""
+
+from urllib.parse import urlsplit
 
 from selenium.common.exceptions import NoSuchWindowException, WebDriverException
 
 
-def site_tab(driver, site):
-    """Leave the session on a tab already on `site`, and open a tab when the current one is elsewhere.
+def _bare(host):
+    """The host without its leading "www.", the only name two urls fold on."""
+    return host[4:] if host.startswith("www.") else host
 
-    Every snippet that loads a page calls it before its driver.get(), so the page the user is reading keeps
-    its url: the tab already on that site is reused (a second call in the same snippet costs nothing),
-    anything else gets a tab of its own. `site` is a fragment of the url, as the guards want it —
-    "github.com" takes any github tab, "//archlinux.org/" leaves wiki.archlinux.org alone.
+
+def site_tab(driver, url):
+    """Leave the session on a tab already on url's host, and open a tab when the current one is elsewhere.
+
+    Every snippet that loads a page hands its url here first, so the page the user is reading keeps its url:
+    the tab already on that host is reused (a second call in the same snippet costs nothing), anything else
+    gets a tab of its own. Hosts are compared whole, so wiki.archlinux.org is not archlinux.org and
+    netflix.com is not x.com; only a leading "www." folds, and a url with no host raises rather
+    than navigate whichever tab is at hand.
     """
+    host = _bare(urlsplit(url).hostname or "")
+    if not host:
+        raise ValueError("site_tab: no host in %r" % (url, ))
     try:
-        here = driver.current_url or ""
+        here = _bare(urlsplit(driver.current_url or "").hostname or "")
     except WebDriverException:
         here = ""  # a privileged tab (about:newtab) refuses the question, and is not ours to navigate
-    if site in here:
+    if host == here:
         return
     try:
         driver.switch_to.new_window("tab")

@@ -2,7 +2,7 @@
 
 from urllib.parse import quote
 
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
 
@@ -13,8 +13,7 @@ def archwiki_search(driver, query, limit=10, timeout=30):
     .mw-search-result-heading with the .searchresult div by index. The top hit is often a #REDIRECT stub and
     matching is loose — don't dedupe, the redirect is frequently the canonical name.
     """
-    site_tab(driver, "//wiki.archlinux.org/")
-    driver.get("https://wiki.archlinux.org/index.php?search=" + quote(query) + "&fulltext=1")
+    goto(driver, "https://wiki.archlinux.org/index.php?search=" + quote(query) + "&fulltext=1")
     wait_js(driver, "!!document.querySelector('.mw-search-result-heading')", timeout)
     rows = driver.execute_script("""
     const heads = [...document.querySelectorAll('.mw-search-result-heading')];

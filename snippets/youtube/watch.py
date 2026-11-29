@@ -3,7 +3,7 @@
 import json
 import re
 
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
 _YOUTUBE_ID = re.compile(r"(?:v=|/shorts/|/live/|youtu\.be/|/embed/)([A-Za-z0-9_-]{11})")
@@ -23,8 +23,7 @@ def youtube_open_video(driver, url_or_id, timeout=30):
     too, so never use it as the check.) The DOM lands later, so the read waits for it first.
     """
     vid = youtube_get_video_id(url_or_id)
-    site_tab(driver, "youtube.com")
-    driver.get("https://www.youtube.com/watch?v=" + vid)
+    goto(driver, "https://www.youtube.com/watch?v=" + vid)
     wait_js(driver,
             "(window.ytInitialPlayerResponse"
             " && window.ytInitialPlayerResponse.videoDetails || {}).videoId === %s" % json.dumps(vid),

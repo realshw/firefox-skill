@@ -3,7 +3,7 @@
 import time
 
 exec(open("snippets/common/wait_js.py").read())
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 
 GMAIL_PANELS = [
     "general", "labels", "inbox", "accounts", "filters", "fwdandpop", "addons", "chat", "advanced", "offline"
@@ -57,8 +57,7 @@ def gmail_settings_panel(driver, index, panel, timeout=40):
     panel is still empty. It navigates whichever Gmail tab the session is on, so switch to a tab set aside
     for the job first: on a browser holding two accounts, that tab decides which account is being read.
     """
-    site_tab(driver, "mail.google.com")
-    driver.get("https://mail.google.com/mail/u/%d/#settings/%s" % (index, panel))
+    goto(driver, "https://mail.google.com/mail/u/%d/#settings/%s" % (index, panel))
     driver.refresh()
     ok = gmail_settings_marker_wait(driver, panel, timeout)
     time.sleep(1.5)  # the rows below the marker paint with it, the bottom of the panel last

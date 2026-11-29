@@ -3,7 +3,7 @@
 import time
 from urllib.parse import quote_plus
 
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_stable.py").read())
 
 BING_BASE = "https://cn.bing.com/search?q="
@@ -81,15 +81,14 @@ def bing_goto_search(driver, query, edition="cn", page=1, timeout=20):
     """
     if edition not in BING_EDITIONS:
         raise ValueError("edition is 'cn' or 'int', not %r" % (edition, ))
-    site_tab(driver, "bing.com")
-    driver.get(_bing_build_url(query, edition, page))
+    goto(driver, _bing_build_url(query, edition, page))
     # Cards mount in batches and page 2 holds fewer of them, so trust the count only once it stops moving.
     wait_js_stable(driver, _BING_COUNT_JS, timeout, tick=0.5, stable_ticks=2)
     served = driver.execute_script("return %s;" % _BING_EDITION_JS)
     if served and served != edition:
         print("EDITION: asked for %s, page says %s - re-pinning the cookie" % (edition, served))
         _bing_set_edition(driver, edition)
-        driver.get(_bing_build_url(query, edition, page))
+        goto(driver, _bing_build_url(query, edition, page))
         wait_js_stable(driver, _BING_COUNT_JS, timeout, tick=0.5, stable_ticks=2)
         served = driver.execute_script("return %s;" % _BING_EDITION_JS) or served
     mark = driver.execute_script("return %s;" % _BING_PAGE_JS) or "?"

@@ -2,7 +2,7 @@
 
 from selenium.webdriver.common.keys import Keys
 
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
 X_BOX = '[data-testid="tweetTextarea_0"]'
@@ -27,8 +27,7 @@ def x_reply_tweet(driver, url, text, dry_run=False):
     """
     if not url.startswith("http"):
         url = "https://x.com/" + url.lstrip("/")
-    site_tab(driver, "//x.com/")
-    driver.get(url)
+    goto(driver, url)
     if not wait_js(
             driver, "!!(function(){return [...document.querySelectorAll('" + X_BOX + "')]"
             ".find(e => !e.closest('[role=\"dialog\"]'))})()"):

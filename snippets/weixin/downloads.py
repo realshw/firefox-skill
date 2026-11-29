@@ -10,10 +10,9 @@ WEIXIN_LINUX_CDN = "dldir1v6.qq.com/weixin/Universal/Linux/"
 
 
 def _weixin_open(driver, url, timeout=25):
-    """Load `url` with site_tab/goto when those snippets are loaded, else plain, and wait for text."""
+    """Load `url` with goto when that snippet is loaded, else plain, and wait for text."""
     # The common helpers are optional on purpose: this file is loaded on its own as often as beside common/*
-    if "site_tab" in globals() and "goto" in globals():
-        site_tab(driver, "weixin.qq.com")
+    if "goto" in globals():
         goto(driver, url)
     else:
         driver.get(url)

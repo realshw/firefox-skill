@@ -3,7 +3,7 @@
 import time
 from urllib.parse import quote_plus
 
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_js.py").read())
 exec(open("snippets/common/wait_stable.py").read())
 
@@ -39,8 +39,7 @@ return out;
 
 def duckduckgo_goto_search(driver, query):
     """Navigate the DDG tab to the results page (opening it when the current tab is elsewhere)."""
-    site_tab(driver, "duckduckgo.com")
-    driver.get(DUCKDUCKGO_BASE + quote_plus(query) + "&ia=web")
+    goto(driver, DUCKDUCKGO_BASE + quote_plus(query) + "&ia=web")
     # Cards mount in batches: trust the count only once it has stopped growing. Bot-check pages never have
     # one, so they settle nowhere and the caller's retry is what handles it.
     wait_js_stable(driver, _DUCKDUCKGO_COUNT_JS, 10, tick=0.4, stable_ticks=2)

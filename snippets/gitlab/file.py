@@ -2,9 +2,7 @@
 
 import os
 
-from selenium.common.exceptions import TimeoutException
-
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
 GITLAB_BOT_TEXT = "not a bot"
@@ -28,16 +26,12 @@ def gitlab_read_file(driver, project, path, ref="main", out_path=None, host="git
     """Load one repo file in a tab; return its text, optionally writing it to out_path.
 
     Raw URLs on archlinux.org sit behind an Anubis proof-of-work interstitial ("Making sure you're not a
-    bot!"). driver.get() can time out while the challenge is still being solved, and the bot page is
+    bot!"). goto() absorbs a timeout while the challenge is still being solved, and the bot page is
     text/html, so wait for the title to lose "bot" before trusting the body. The tab stays on the fetched
     file, the way github's file.py leaves it.
     """
     url = gitlab_raw_url(project, path, ref, host)
-    site_tab(driver, host)
-    try:
-        driver.get(url)
-    except TimeoutException:
-        pass  # the challenge keeps the load open; _settle is what decides
+    goto(driver, url)
     if not _gitlab_settle(driver):
         print("NO_FILE:", url, "-> still on the challenge page")
         return ""

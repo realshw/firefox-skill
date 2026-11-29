@@ -2,7 +2,6 @@
 
 import re
 
-exec(open("snippets/common/site_tab.py").read())
 exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_stable.py").read())
 
@@ -34,7 +33,6 @@ def nvidia_list_releases(driver, pages=1, timeout=20):
     url repeats the previous page's — the newsroom answers a page past its end with the last page again.
     The date is the card's own "November 17, 2026" string, not a "days ago" relative.
     """
-    site_tab(driver, "nvidianews.nvidia.com")
     rows, seen = [], set()
     for page in range(1, pages + 1):
         url = NVIDIA_NEWSROOM if page == 1 else NVIDIA_NEWSROOM + "?page=%d" % page
@@ -75,7 +73,6 @@ def nvidia_read_release(driver, url, timeout=20):
     wrappers that change per layout, and the template's nav/footer sit around it. Use the returned text
     for regex reading ("said … Interim CEO"), since quotes carry the title someone is actually serving.
     """
-    site_tab(driver, "nvidianews.nvidia.com")
     goto(driver, url, timeout)
     text = driver.execute_script("return document.body.innerText") or ""
     date = driver.execute_script("const e=document.querySelector('.article-date, .release-date, time');"

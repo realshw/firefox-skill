@@ -1,6 +1,6 @@
 """Get the session onto the cloudmusic web player, mini bar and all."""
 
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
 CLOUDMUSIC_PLAYER_URL = "https://music.163.com/st/webplayer"
@@ -37,8 +37,7 @@ def cloudmusic_goto_player(driver):
     """
     if not driver.current_url.startswith(CLOUDMUSIC_PLAYER_URL):
         if not _cloudmusic_find_player(driver):
-            site_tab(driver, "music.163.com")
-            driver.get(CLOUDMUSIC_PLAYER_URL)
+            goto(driver, CLOUDMUSIC_PLAYER_URL)
     wait_js(driver, "document.readyState === 'complete'", 25)
     if not wait_js(driver, "!!document.querySelector('footer')", 25):
         raise RuntimeError("the mini bar <footer> never rendered")

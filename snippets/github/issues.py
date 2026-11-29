@@ -3,7 +3,7 @@
 import re
 import time
 
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/type_verified.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
@@ -102,8 +102,7 @@ def github_list_issues(driver, slug, state='open', limit=25, timeout=30):
     Rows are React children (data-testid issue-listitem-title-link / issue-activity-timestamp); filtering
     needs ?q=is%3Aissue+is%3Aclosed, because ?state=closed just reloads the open list.
     """
-    site_tab(driver, "github.com")
-    driver.get("https://github.com/" + slug.strip("/") + "/issues?q=is%3Aissue+is%3A" + state)
+    goto(driver, "https://github.com/" + slug.strip("/") + "/issues?q=is%3Aissue+is%3A" + state)
     wait_js(driver, "!!document.querySelector('[data-testid=\"issue-listitem-title-link\"]')", timeout)
     rows = driver.execute_script("""
     const out = [];
@@ -136,8 +135,7 @@ def github_read_issue(driver, url_or_num, slug=None, body_limit=6000, comment_li
         if not slug:
             raise ValueError("read_issue(driver, num) needs slug='owner/repo'")
         url = "https://github.com/" + slug.strip("/") + "/issues/" + num
-    site_tab(driver, "github.com")
-    driver.get(url)
+    goto(driver, url)
     d = github_read_thread(driver)
     print("ISSUE:", d['title'][:90], "|", d['state'] or '-')
     print("BODY:", d['body'][:body_limit] or "(empty)")
@@ -157,8 +155,7 @@ def github_append_body(driver, url_or_num, text, slug=None, timeout=60):
     remainder after moving the caret to the end. Safe to re-run - appending twice is a visible duplicate,
     not a silent one."""
     url = _github_build_issue_url(url_or_num, slug)
-    site_tab(driver, "github.com")
-    driver.get(url)
+    goto(driver, url)
     github_read_thread(driver, timeout)
 
     driver.find_elements("css selector", '[data-testid="issue-body"] button')[0].click()
@@ -192,8 +189,7 @@ def github_post_comment(driver, url_or_num, text, slug=None, timeout=60, dry_run
     is typed and nothing is sent, so it is safe on an issue the caller is not ready to post to. Returns the
     comment dict when it lands."""
     url = _github_build_issue_url(url_or_num, slug)
-    site_tab(driver, "github.com")
-    driver.get(url)
+    goto(driver, url)
     github_read_thread(driver, timeout)
 
     if _github_wait_editor(driver, _GITHUB_COMMENT_SEL, timeout) is None:
@@ -209,7 +205,7 @@ def github_post_comment(driver, url_or_num, text, slug=None, timeout=60, dry_run
         driver, "!document.querySelector('%s') || !document.querySelector('%s').value" %
         (_GITHUB_COMMENT_SEL, _GITHUB_COMMENT_SEL), timeout)
 
-    driver.get(url)
+    goto(driver, url)
     d = github_read_thread(driver, timeout)
     head = text.strip().splitlines()[0][:40]
     hit = [c for c in d['comments'] if head in (c['text'] or '')]
@@ -228,8 +224,7 @@ def github_close_issue(driver, url_or_num, slug=None, timeout=30, dry_run=False)
     button without clicking it.
     """
     url = _github_build_issue_url(url_or_num, slug)
-    site_tab(driver, "github.com")
-    driver.get(url)
+    goto(driver, url)
     d = github_read_thread(driver, timeout)
     if 'Closed' in (d['state'] or ''):
         print("ALREADY_CLOSED:", d['title'][:90], "|", url)
@@ -259,7 +254,7 @@ def github_close_issue(driver, url_or_num, slug=None, timeout=30, dry_run=False)
             " return !!s && /Closed/.test(s.innerText);})()", timeout):
         raise RuntimeError("the header never read Closed after clicking Close issue")
 
-    driver.get(url)
+    goto(driver, url)
     d = github_read_thread(driver, timeout)
     print("CLOSED:", d['title'][:90], "|", d['state'] or '-')
     return d

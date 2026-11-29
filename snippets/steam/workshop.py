@@ -2,7 +2,6 @@
 
 from urllib.parse import quote_plus
 
-exec(open("snippets/common/site_tab.py").read())
 exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
@@ -76,7 +75,6 @@ def steam_goto_workshop(driver, appid, query, page=1, sort="textsearch", section
     The cards mount after the shell, so the poll is on the image-based card JS rather than on body text —
     reading straight after goto() hands back 0 cards on an otherwise loaded page.
     """
-    site_tab(driver, "steamcommunity.com")
     url = steam_workshop_url(appid, query, page, sort, section)
     goto(driver, url, timeout)
     if not wait_js(driver, _STEAM_CARD_READY_JS, timeout):
@@ -102,7 +100,6 @@ def steam_read_item(driver, url=None, timeout=30):
     friends): the markup has no stable ids, and the numbers carry thousands separators as text.
     """
     if url:
-        site_tab(driver, "steamcommunity.com")
         goto(driver, url, timeout)
         wait_js(
             driver, "(document.querySelector('.workshopItemTitle')||{}).innerText && "
@@ -121,7 +118,6 @@ def steam_read_description(driver, url=None, timeout=30):
     the surrounding chrome (comments, required items) would otherwise swamp the description.
     """
     if url:
-        site_tab(driver, "steamcommunity.com")
         goto(driver, url, timeout)
     return driver.execute_script("return (function(){const e=document.querySelector('.workshopItemDescription');"
                                  "return e ? e.innerText : '';})()") or ""

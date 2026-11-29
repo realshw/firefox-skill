@@ -3,7 +3,7 @@
 from urllib.parse import quote
 
 exec(open("snippets/common/page_sections.py").read())
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
 
@@ -13,8 +13,7 @@ def archwiki_open_page(driver, title, timeout=30):
     Titles are /title/With_Underscores (spaces normalize). Read .mw-parser-output through
     common/page_sections.py; MediaWiki wraps headings in div.mw-heading so [edit] never leaks into the h2.
     """
-    site_tab(driver, "//wiki.archlinux.org/")
-    driver.get("https://wiki.archlinux.org/title/" + quote(title.strip().replace(" ", "_"), safe="_()/:.-"))
+    goto(driver, "https://wiki.archlinux.org/title/" + quote(title.strip().replace(" ", "_"), safe="_()/:.-"))
     wait_js(driver, "!!document.querySelector('.mw-parser-output')", timeout)
     print("ARCHWIKI:", driver.title.replace("\n", " ")[:80])
     return page_text(driver)

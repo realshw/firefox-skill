@@ -50,8 +50,8 @@ def bilibili_get_api(driver, path, **params):
     """GET an api.bilibili.com path as the logged-in user; params go into the query string.
 
     Auth is fetch(..., {credentials: 'include'}) from a bilibili.com tab, and that tab has to be a loaded
-    bilibili page: a fresh about:blank one carries neither the cookies nor the origin. site_tab only picks
-    the tab, it does not navigate — load the page first.
+    bilibili page: a fresh about:blank one carries neither the cookies nor the origin. goto() picks the tab
+    and loads a url; a call made on its own still needs that page loaded first.
     """
     url = BILIBILI_BASE + path
     if params:

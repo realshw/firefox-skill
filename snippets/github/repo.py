@@ -3,14 +3,13 @@
 import os
 import tempfile
 
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
 
 def github_open_repo(driver, slug, timeout=45):
     """Load a repo home page; return {name, desc, stars, forks, branch}."""
-    site_tab(driver, "github.com")
-    driver.get("https://github.com/" + slug.strip("/"))
+    goto(driver, "https://github.com/" + slug.strip("/"))
     wait_js(driver, "!!document.querySelector('[data-testid=\"repo-name-link\"]')", timeout)
     info = github_read_repo_info(driver)
     print("REPO:", info["name"], "|", info["stars"], "stars |", info["forks"], "forks |", info["desc"][:80])

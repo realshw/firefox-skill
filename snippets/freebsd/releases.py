@@ -2,7 +2,7 @@
 
 import re
 
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
 FREEBSD_RELEASES_URL = "https://www.freebsd.org/releases/"
@@ -12,8 +12,7 @@ _FREEBSD_DATED = re.compile(r"Release (\d+\.\d+) \(([^)]+)\)")
 
 def freebsd_open_releases(driver, timeout=30):
     """Load the releases page and wait for the tier summary to render."""
-    site_tab(driver, "freebsd.org")
-    driver.get(FREEBSD_RELEASES_URL)
+    goto(driver, FREEBSD_RELEASES_URL)
     wait_js(driver, "!!document.body.innerText.match(/Production Release:\\s*[\\d.]+/)", timeout)
     t = driver.execute_script("return document.body.innerText")
     print("RELEASES:", re.search(r"Production Release:\s*([\d.]+)", t).group(1), "is the production release")

@@ -2,7 +2,7 @@
 
 from urllib.parse import quote
 
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_stable.py").read())
 
 
@@ -14,8 +14,7 @@ def grokipedia_goto_page(driver, title, timeout=60):
     with a key-value summary block.
     """
     url = "https://grokipedia.com/page/" + quote(title.strip().replace(" ", "_"), safe="_-()")
-    site_tab(driver, "grokipedia.com")
-    driver.get(url)
+    goto(driver, url)
     t = wait_text_stable(driver, "return document.body.innerText", timeout=timeout, label="grokipedia")
     print("GROKIPEDIA:", driver.title[:90], "|", driver.current_url[:90], "|", len(t), "chars")
     return len(t)

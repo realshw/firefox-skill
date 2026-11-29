@@ -2,7 +2,7 @@
 
 import time
 
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
 DEBIAN_LIST_URL = "https://lists.debian.org/%s/"
@@ -25,8 +25,7 @@ def debian_unsubscribe(driver, list_name, address, dry_run=True):
     (pow_challenge/pow_nonce), so the form must be posted from this browser, not with a bare request.
     dry_run fills the address in and leaves the button alone.
     """
-    site_tab(driver, "lists.debian.org")
-    driver.get(DEBIAN_LIST_URL % list_name)
+    goto(driver, DEBIAN_LIST_URL % list_name)
     wait_js(driver, "document.querySelector('input[name=user_email]') !== null")
     time.sleep(1)
     print("DEBIAN: form = %s" % (driver.execute_script(DEBIAN_FORM_JS)[:160].replace("\n", " ")))

@@ -4,7 +4,7 @@ import re
 import time
 from urllib.parse import quote
 
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_js.py").read())
 exec(open("snippets/gmail/attach.py").read())
 
@@ -48,8 +48,7 @@ def gmail_search(driver, query, timeout=25):
     account of the tab the session is on: a hardcoded /u/0/ once answered a two-account check with the
     sender's own copy of the mail, which reads exactly like a delivery.
     """
-    site_tab(driver, "mail.google.com")
-    driver.get(GMAIL_BASE % _gmail_account(driver) + "#search/" + quote(query))
+    goto(driver, GMAIL_BASE % _gmail_account(driver) + "#search/" + quote(query))
     shown = "[...document.querySelectorAll('tr.zA')].some(t => t.getBoundingClientRect().height > 0)"
     wait_js(driver, shown, timeout=timeout)
     for _ in range(3):  # the result set can be swapped in after the first rows appear

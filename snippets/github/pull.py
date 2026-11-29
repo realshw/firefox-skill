@@ -4,7 +4,7 @@ import os
 import re
 import tempfile
 
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/github/file.py").read())
 exec(open("snippets/github/issues.py").read())
 
@@ -28,8 +28,7 @@ def github_read_pull(driver, url_or_num, slug=None, body_limit=6000, comment_lim
     render React.
     """
     url = _github_build_pull_url(url_or_num, slug)
-    site_tab(driver, "github.com")
-    driver.get(url)
+    goto(driver, url)
     d = github_read_thread(driver)
     print("PR:", d['title'][:90], "|", d['state'] or '-')
     print("BODY:", d['body'][:body_limit] or "(empty)")

@@ -1,6 +1,6 @@
 """Delete one of your own posts on X, with a guard on which post it is."""
 
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
 X_CARET = 'article[data-testid="tweet"] [data-testid="caret"]'
@@ -15,8 +15,7 @@ def x_delete_tweet(driver, url, expect=None, dry_run=False):
     """
     if not url.startswith("http"):
         url = "https://x.com/" + url.lstrip("/")
-    site_tab(driver, "//x.com/")
-    driver.get(url)
+    goto(driver, url)
     if not wait_js(driver, "!!document.querySelector('%s')" % X_CARET):
         print("DELETE_FAILED: no caret on the page (not on a /status/ page, or not your post)")
         return False

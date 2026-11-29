@@ -51,7 +51,7 @@ def gmail_compose(driver, to, subject, body, dry_run=True, files=None, timeout=2
     read "Send and archive" instead, so the label is printed before it is clicked. `files` are local
     paths uploaded before the send key is pressed; gmail_attach() returns only once every chip shows.
     """
-    site_tab(driver, "mail.google.com")
+    site_tab(driver, GMAIL_BASE)
     if not driver.execute_script("""
     const b = [...document.querySelectorAll('div[role=button]')]
       .find(e => /Compose/.test(e.innerText || '') && e.getBoundingClientRect().width > 0);

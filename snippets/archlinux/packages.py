@@ -3,7 +3,7 @@
 import re
 
 exec(open("snippets/common/page_sections.py").read())
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
 
@@ -12,8 +12,7 @@ def archlinux_search(driver, query, limit=10, timeout=30):
 
     The handle the rest of the file takes: every other call here starts from a row this returns.
     """
-    site_tab(driver, "//archlinux.org/")
-    driver.get("https://archlinux.org/packages/?q=" + query.replace(" ", "+"))
+    goto(driver, "https://archlinux.org/packages/?q=" + query.replace(" ", "+"))
     wait_js(driver, '!!document.querySelector(\'a[href*="/x86_64/"], a[href*="/any/"]\')', timeout)
     rows = driver.execute_script("""
     return [...document.querySelectorAll('#pkglist-results tbody tr, table.results tbody tr')].map(r => {
@@ -36,8 +35,7 @@ def archlinux_read_info(driver, url_or_name, repo='extra', arch='x86_64', timeou
     """
     url = url_or_name if url_or_name.startswith("http") else \
         "https://archlinux.org/packages/%s/%s/%s/" % (repo, arch, url_or_name)
-    site_tab(driver, "//archlinux.org/")
-    driver.get(url)
+    goto(driver, url)
     wait_js(driver, "document.body.innerText.indexOf('Architecture:') > 0", timeout)
     text = driver.execute_script("return document.body.innerText")
     title = driver.execute_script("const h = document.querySelector('h2'); return h ? h.innerText.trim() : ''")

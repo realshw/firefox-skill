@@ -4,7 +4,7 @@ import os
 import tempfile
 
 exec(open("snippets/common/page_sections.py").read())
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
 
@@ -17,8 +17,7 @@ def freebsd_open_relnotes(driver, version='15.1', timeout=30, cache=True):
     """
     v = version.strip().rstrip("Rr")
     url = "https://www.freebsd.org/releases/" + v + "R/relnotes/"
-    site_tab(driver, "freebsd.org")
-    driver.get(url)
+    goto(driver, url)
     wait_js(driver, "document.querySelectorAll('h2').length > 3", timeout)
     if driver.execute_script("return document.title").startswith("404"):
         print("NO_RELNOTES:", v, "— check the version; the url needs the R suffix")

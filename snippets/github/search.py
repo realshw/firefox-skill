@@ -3,7 +3,7 @@
 import re
 from urllib.parse import quote
 
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
 _GITHUB_KINDS = ('repositories', 'code', 'issues', 'pullrequests', 'users', 'discussions')
@@ -30,8 +30,7 @@ def github_goto_search(driver, query, kind='repositories', timeout=45):
     if kind not in _GITHUB_KINDS:
         raise ValueError("kind must be one of " + ", ".join(_GITHUB_KINDS))
     url = "https://github.com/search?q=" + quote(query) + "&type=" + kind
-    site_tab(driver, "github.com")
-    driver.get(url)
+    goto(driver, url)
     wait_js(driver, "!!document.querySelector('[data-testid=\"results-list\"]')", timeout)
     print("SEARCH:", kind, "|", (driver.title or '')[:70])
     return url

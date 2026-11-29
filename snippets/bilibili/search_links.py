@@ -2,7 +2,7 @@
 
 import urllib.parse
 
-exec(open("snippets/common/site_tab.py").read())
+exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_js.py").read())
 exec(open("snippets/common/wait_stable.py").read())
 
@@ -14,8 +14,7 @@ def bilibili_search_links(driver, keyword, limit=40, timeout=30):
     link set stops growing rather than sleeping. pgc marks PGC entries — with a title as keyword those are
     the official, playable ones.
     """
-    site_tab(driver, "bilibili.com")
-    driver.get('https://search.bilibili.com/all?keyword=' + urllib.parse.quote(keyword))
+    goto(driver, 'https://search.bilibili.com/all?keyword=' + urllib.parse.quote(keyword))
     js = r"""
     const out = [], seen = new Set();
     for (const a of document.querySelectorAll('a')) {
