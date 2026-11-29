@@ -50,8 +50,7 @@ description: >-
 
 ### Respecting the tabs
 
-- Call [`site_tab()`](snippets/common/site_tab.py) before `driver.get()`: it reuses the tab already on the site, and opens one otherwise.
-- `site` is a fragment of the url: `"github.com"` takes any github tab, `"//archlinux.org/"` leaves the wiki alone.
+- Load a page with [`goto()`](snippets/common/goto.py).
 - Snippet API calls need a loaded page on the site.
 - Send a `curl`/`wget` request as a `fetch` from that page.
 
