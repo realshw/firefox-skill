@@ -4,12 +4,16 @@ import json
 import time
 
 BILIBILI_GET_JS = """
+// credentials:'include' is the whole authentication: the cookies of the logged-in tab ride along. The reply
+// comes back as JSON text and a failure as an "ERR:" string, so a fetch that never ran cannot pass for data.
 var url = arguments[0], cb = arguments[arguments.length - 1];
 fetch(url, {credentials: 'include'})
   .then(r => r.json()).then(j => cb(JSON.stringify(j))).catch(e => cb('ERR:' + e));
 """
 
 BILIBILI_POST_JS = """
+// Form-encoded, not JSON: every api.bilibili.com write takes application/x-www-form-urlencoded with csrf in
+// the body. Same credentials and same ERR: sentinel as the GET above.
 var url = arguments[0], params = arguments[1], cb = arguments[arguments.length - 1];
 var fd = new URLSearchParams(params);
 fetch(url, {method: 'POST', credentials: 'include',

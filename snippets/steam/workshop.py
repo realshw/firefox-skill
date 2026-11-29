@@ -30,6 +30,8 @@ return [...cards.values()].filter(c => c.title);
 _STEAM_CARD_READY_JS = "document.querySelectorAll('a[href*=\"sharedfiles/filedetails/?id=\"]').length > 0"
 
 _STEAM_TOTAL_JS = r"""
+// "1,234 entries matching ..." is the only place the count is stated, and it has no element of its own:
+// it is read off the page text and is "?" when the phrase is absent (0 results says "no items matching").
 const m = document.body.innerText.match(/([\d,]+)\s+entr(?:y|ies)\s+matching/);
 return m ? m[1] : '';
 """

@@ -4,6 +4,8 @@ import json
 
 exec(open("snippets/common/wait_js.py").read())
 
+# The first card's own text is the handle on a re-render: the recommendation list keeps its container and
+# swaps the cards under it, so counting children says nothing.
 _CLOUDMUSIC_FIRST_CARD_JS = ("(function(){const e = document.querySelector('[class*=CardWrapper], [class*=cmd-card]');"
                              "return e ? (e.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 80) : '';})()")
 

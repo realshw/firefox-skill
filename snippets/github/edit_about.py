@@ -24,6 +24,7 @@ return out;
 
 
 def _github_open_dialog(driver, timeout=15):
+    # The gear toggles: clicking it on an open dialog closes the dialog, so the backdrop is checked first.
     if driver.execute_script("return !!document.querySelector(%r)" % _GITHUB_BACKDROP):
         return
     gear = [
@@ -40,6 +41,7 @@ def _github_open_dialog(driver, timeout=15):
 
 
 def _github_set_desc(driver, text):
+    # Read the field back and compare: React accepts the value silently and posts the old one otherwise.
     got = driver.execute_script(
         """
     const box = document.querySelector(arguments[1]);

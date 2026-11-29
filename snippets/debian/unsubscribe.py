@@ -9,6 +9,8 @@ DEBIAN_LIST_URL = "https://lists.debian.org/%s/"
 
 # The list page's one form: user_email + list + action=Subscribe|Unsubscribe, posted to /cgi-bin/subscribe.pl
 DEBIAN_FORM_JS = """
+// outerHTML, not a filled-and-submitted form: the caller posts the fields from this tab so the site's
+// proof-of-work cookie rides along, and reads what Debian answers.
 const form = document.querySelector('form[action*="subscribe.pl"]');
 return form ? form.outerHTML : '';
 """

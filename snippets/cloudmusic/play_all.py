@@ -4,6 +4,8 @@ import json
 
 exec(open("snippets/common/wait_js.py").read())
 
+# The mini bar's elapsed time is the only proof that sound is running: the pause icon is painted even when
+# the track is parked at PAUSED after a cold load.
 _CLOUDMUSIC_CLOCK_JS = ("(function(){const f = document.querySelector('footer');"
                         " if (!f) return null;"
                         " const t = [...f.querySelectorAll('[class*=miniBarTimeTextStyle]')]"

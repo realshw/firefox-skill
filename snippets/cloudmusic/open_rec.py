@@ -5,6 +5,8 @@ import time
 exec(open("snippets/common/wait_js.py").read())
 
 _CLOUDMUSIC_SIDEBAR_JS = r"""
+// The sidebar is the left column, so left < 240 keeps the match off the content area that may carry the same
+// word. Leaves only: innerText of a wrapper repeats the text of the leaf under it.
 const t = arguments[0];
 return [...document.querySelectorAll('body *')].find(e => {
   const r = e.getBoundingClientRect();

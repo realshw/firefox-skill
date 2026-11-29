@@ -40,6 +40,8 @@ fetch(url).then(r => r.text().then(t => fin({ok: r.ok, status: r.status, body: t
 """
 
 X_RAW_JS = r"""
+// The syndication reply renders as a document; the "Raw data" link flips it to pre#rawdata. null rather than
+// a throw, because the caller polls while that render is still on its way.
 const b = [...document.querySelectorAll('button, a')]
     .find(el => /raw data/i.test(el.textContent || ''));
 if (b) b.click();

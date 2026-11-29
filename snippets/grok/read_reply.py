@@ -8,10 +8,14 @@ exec(open("snippets/common/wait_stable.py").read())
 
 GROK_JS_COUNT = "return document.querySelectorAll('[data-testid=assistant-message]').length"
 GROK_JS_TEXT = """
+// .response-content-markdown, not the message element around it: the outer one also holds the
+// "Worked for 12s" line, which would be read back as part of the answer.
 const ns = [...document.querySelectorAll('[data-testid=assistant-message] div.response-content-markdown')];
 return ns.length ? ns[ns.length - 1].innerText : '';
 """
 GROK_JS_DONE = """
+// Completion is the Stop button leaving the page, and it has to be the visible one: a hidden Stop from a
+// previous turn stays in the DOM and would report "still generating" forever.
 const generating = [...document.querySelectorAll('button')].some(b => b.offsetParent && /stop/i.test(b.getAttribute('aria-label') || ''));
 return !generating;
 """
