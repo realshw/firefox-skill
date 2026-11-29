@@ -6,9 +6,8 @@
     PY
 
 The block runs in the REPL's globals, so the browser session survives between runs, and travels through
-send-keys as one base64 line (send-keys mangles literal newlines). Raised exceptions echo as a single
-"Type: message" line and exit 1 here; the traceback is dropped and sys.last_exc stays unset, so re-run the
-block to reproduce it, or have the block call traceback.print_exc() itself. Blocks run in the REPL's cwd,
+send-keys as one base64 line (send-keys mangles literal newlines). Raised exceptions print their traceback
+and exit 1, and sys.last_exc keeps the exception for a later block to inspect. Blocks run in the REPL's cwd,
 the skill root, so the `exec(open("snippets/..."))` lines a snippet starts with find their files.
 
 COWORK_TARGET and COWORK_TIMEOUT name the tmux window and the wait; a block is refused while the pane is
@@ -32,6 +31,8 @@ TIMEOUT = float(os.environ.get("COWORK_TIMEOUT", "600"))
 WRAPPER = '''\
 import contextlib
 import socket
+import sys
+import traceback
 
 with (
     socket.create_connection({addr!r}) as conn,
@@ -42,7 +43,10 @@ with (
     try:
         exec(compile({block!r}, "<block>", "exec"), globals())
     except BaseException as exc:
-        sink.write(f"{{type(exc).__name__}}: {{exc}}\\n")
+        sys.last_exc = exc  # keeps the exception reachable, as a REPL's own post-mortem would
+        # tb_next skips this wrapper's own frame, so the traceback starts at the block the user sent.
+        tb = exc.__traceback__.tb_next if exc.__traceback__ else None
+        traceback.print_exception(exc, exc, tb, file=sink)
         sink.write("\\x01")
     else:
         sink.write("\\x00")
