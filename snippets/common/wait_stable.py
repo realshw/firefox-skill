@@ -15,7 +15,7 @@ def _poll_stable(read, timeout, tick, stable_ticks, done=None, label=None):
     while time.time() - t0 < timeout:
         try:
             value = read()
-        except Exception as e:
+        except Exception as e:  # a read that throws is "no value yet"; the label only decides whether it is loud
             if label:
                 print("WAIT_ERR:", type(e).__name__, str(e)[:120])
             value = None
@@ -23,7 +23,7 @@ def _poll_stable(read, timeout, tick, stable_ticks, done=None, label=None):
         if done is not None:
             try:
                 ok = bool(done())
-            except Exception as e:
+            except Exception as e:  # same for the completion check: an unmounted node means "not done"
                 if label:
                     print("WAIT_ERR(done):", type(e).__name__, str(e)[:120])
                 ok = False

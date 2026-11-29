@@ -21,7 +21,7 @@ def _cloudmusic_find_player(driver):
             continue  # privileged, or discarded since the scan started
     try:
         driver.switch_to.window(orig)
-    except Exception:
+    except Exception:  # the tab the block started on may be gone; the work is done either way
         pass
     return None
 

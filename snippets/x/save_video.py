@@ -73,7 +73,7 @@ def x_read_tweet_id(driver, index=0):
             "const l = a.querySelector('a[href*=\"/status/\"]');"
             "const m = l && (l.getAttribute('href') || '').match(/status\\/(\\d+)/);"
             "return m ? m[1] : null;", index)
-    except Exception:
+    except Exception:  # the id only names the saved file: a page mid-render must not fail the save
         return None
 
 
@@ -96,7 +96,7 @@ def _x_read_syndication(driver, tid, timeout=25):
                 break
             time.sleep(0.5)
         return json.loads(raw) if raw else None
-    except Exception as e:
+    except Exception as e:  # the syndication door is best-effort - the mp4 downloads from the page without it
         print("SYNDICATION_FAILED:", type(e).__name__, e)
         return None
     finally:

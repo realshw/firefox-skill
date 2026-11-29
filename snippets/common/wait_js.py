@@ -15,7 +15,7 @@ def wait_js(driver, expr, timeout=25, tick=0.5):
         try:
             if driver.execute_script("return (%s);" % expr):
                 return True
-        except Exception:
+        except Exception:  # an expression naming a node throws while it is unmounted: that is "not yet"
             pass
         time.sleep(tick)
     return False

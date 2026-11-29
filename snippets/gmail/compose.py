@@ -64,6 +64,7 @@ def gmail_compose(driver, to, subject, body, dry_run=True, files=None, timeout=2
     field = driver.find_element("css selector", "input[aria-label='To recipients']")
     field.click()
     field.send_keys(to)
+    # Enter commits the chip: a recipient left as typed text is not a recipient, and Send refuses.
     field.send_keys(Keys.ENTER)
     time.sleep(0.5)
     driver.find_element("css selector", "input[name=subjectbox]").send_keys(subject)

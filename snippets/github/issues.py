@@ -246,6 +246,8 @@ def github_close_issue(driver, url_or_num, slug=None, timeout=30, dry_run=False)
         print("DRY_RUN: close button found, nothing clicked |", url)
         return {"url": url, "dry_run": True}
 
+    # The finder runs again instead of reusing the element from the check: the page re-renders under it,
+    # and clicking through JS keeps the click off the scroll path.
     driver.execute_script("""
     const b = [...document.querySelectorAll('button')]
       .find(x => (x.innerText || '').trim() === 'Close issue' && !x.disabled

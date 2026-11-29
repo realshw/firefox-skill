@@ -53,5 +53,5 @@ def bilibili_pause_video(driver):
         # the page the user is watching.
         try:
             driver.switch_to.window(orig)
-        except Exception:
+        except Exception:  # the tab the block started on may be gone; the work is done either way
             pass

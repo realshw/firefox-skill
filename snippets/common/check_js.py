@@ -40,6 +40,8 @@ def common_check_js(driver, root="snippets"):
                 if not any(m in blob for m in _JS_MARKS) or any(p in blob for p in _JS_PLACEHOLDERS):
                     continue
                 seen += 1
+                # new Function only parses the blob, and the tab the session already holds is a JS engine:
+                # no page load, and no visit to the site the blob belongs to.
                 err = driver.execute_script(
                     "try { new Function(arguments[0]); return ''; }"
                     "catch (e) { return e.message; }", blob)

@@ -49,6 +49,7 @@ def x_delete_tweet(driver, url, expect=None, dry_run=False):
         print("DRY_RUN: cancelled at the sheet - nothing deleted")
         return False
     driver.find_element("css selector", '[data-testid="confirmationSheetConfirm"]').click()
+    # Two accepted signs: the article stays mounted but blanks its text, or a "deleted" toast shows.
     gone = wait_js(driver, '!/\\S/.test((document.querySelector(\'article[data-testid="tweet"] '
                    '[data-testid="tweetText"]\') || {}).innerText || "")'
                    ' || /deleted/i.test(document.body.innerText)',
@@ -56,7 +57,7 @@ def x_delete_tweet(driver, url, expect=None, dry_run=False):
     toast = ""
     try:
         toast = " ".join(driver.find_element("css selector", '[data-testid="toast"]').text.split())
-    except Exception:
+    except Exception:  # the toast is a nicety: it can be gone before it is read, and is never worth failing on
         pass
     print("DELETED:" if gone else "DELETE_UNCONFIRMED:", gone, "| toast:", toast or "(none)")
     return gone

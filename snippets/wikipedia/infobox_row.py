@@ -22,8 +22,7 @@ def wikipedia_read_infobox_row(driver, label, flags=re.I, timeout=15):
     if not ok:
         print("NO INFOBOX: %s" % driver.current_url)
         return {"label": label, "value": "", "rows": []}
-    found = driver.execute_script(
-        """
+    found = driver.execute_script("""
         const re = new RegExp(arguments[0], arguments[1]);
         const out = [];
         document.querySelectorAll('table.infobox tr').forEach(tr => {
@@ -36,7 +35,7 @@ def wikipedia_read_infobox_row(driver, label, flags=re.I, timeout=15):
           out.push({label: name, value: td.innerText.replace(/\\n{2,}/g, '\\n').trim()});
         });
         return out;
-    """, label, "" if not (flags & re.I) else "i")
+    """, label, "" if not (flags & re.I) else "i")  # re.I is the only flag that survives into JS
     if not found:
         print("NO INFOBOX ROW: %r (%s)" % (label, driver.current_url))
         return {"label": label, "value": "", "rows": []}

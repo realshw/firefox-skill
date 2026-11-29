@@ -42,7 +42,7 @@ def _x_read_tweet_id(driver, index):
             "const l = a.querySelector('a[href*=\"/status/\"]');"
             "const m = l && (l.getAttribute('href') || '').match(/status\\/(\\d+)/);"
             "return m ? m[1] : null;", index)
-    except Exception:
+    except Exception:  # the id only names the saved file: a page mid-render must not fail the save
         return None
 
 

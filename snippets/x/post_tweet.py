@@ -24,7 +24,7 @@ def _x_clear_box(driver):
     box = driver.find_element("css selector", X_DIALOG_BOX)
     try:
         box.click()
-    except Exception:
+    except Exception:  # a floating hint can swallow the click; what has focus is the editor anyway
         box = driver.switch_to.active_element
     box.send_keys(Keys.CONTROL, "a")
     box.send_keys(Keys.DELETE)
@@ -70,7 +70,7 @@ def x_post_tweet(driver, text, dry_run=False):
     toast = ""
     try:
         toast = " ".join(driver.find_element("css selector", '[data-testid="toast"]').text.split())
-    except Exception:
+    except Exception:  # the toast is a nicety: it can be gone before it is read, and is never worth failing on
         pass
     print("POSTED:" if closed else "POST_UNCONFIRMED:", closed, "| toast:", toast or "(none)")
     return closed

@@ -124,6 +124,8 @@ def gmail_reply(driver, body="", dry_run=True, files=None, timeout=20):
       .find(e => /^Send/.test((e.getAttribute('aria-label') || '').trim())
                  && e.getBoundingClientRect().width > 0) || null;
     """)
+    # A reply's split button can read "Send and archive", which archives the thread as part of the send -
+    # printed, never assumed.
     print("GMAIL_REPLY: sending via %r" % button.get_attribute("aria-label"))
     button.click()
     time.sleep(3)

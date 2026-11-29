@@ -17,7 +17,7 @@ def deepseek_send_message(driver):
             cls = b.get_attribute("class") or ""
             if b.is_displayed() and "disabled" not in cls:
                 btns.append(b)
-        except Exception:
+        except Exception:  # a button goes stale when the composer re-renders: skip it, do not abort the scan
             pass
     if btns:
         btns[-1].click()

@@ -5,6 +5,8 @@ import json
 exec(open("snippets/common/wait_js.py").read())
 
 BILIBILI_PLAYING_JS = "!document.querySelector('video').paused"
+# currentTime, not paused alone: a player told to play but never started still reports paused=false, so only
+# the clock moving is proof that playback resumed.
 BILIBILI_MOVING_JS = "!document.querySelector('video').paused && document.querySelector('video').currentTime > 1.0"
 
 
