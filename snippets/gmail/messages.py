@@ -6,6 +6,7 @@ from urllib.parse import quote
 
 exec(open("snippets/common/site_tab.py").read())
 exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/gmail/attach.py").read())
 
 GMAIL_BASE = "https://mail.google.com/mail/u/%s/"
 
@@ -83,12 +84,13 @@ def gmail_open(driver, index=None, subject_contains=None, timeout=25):
     return bodies[-1].text if bodies else ""
 
 
-def gmail_reply(driver, body="", dry_run=True, timeout=20):
+def gmail_reply(driver, body="", dry_run=True, files=None, timeout=20):
     """Compose a reply to the open conversation; sends it unless dry_run, which discards the draft.
 
     The reply goes to the From address of the message, so open a message whose sender is the address that
     must receive it (a SmartList confirmation, for one, is from the -request address). This account's split
-    button is set to "Send and archive": the send also archives the thread, and the call says so.
+    button is set to "Send and archive": the send also archives the thread, and the call says so. `files`
+    are local paths uploaded first; the send key does nothing while an upload is still running.
     """
     reply = """const el = [...document.querySelectorAll('span.ams.bkH')]
       .find(e => e.innerText.trim() === 'Reply' && e.getBoundingClientRect().width > 0);
@@ -104,6 +106,9 @@ def gmail_reply(driver, body="", dry_run=True, timeout=20):
     box.click()
     if body:
         box.send_keys(body)
+    chips = gmail_attach(driver, files or [])
+    if chips:
+        print("GMAIL_REPLY: attached %r" % (chips, ))
     if dry_run:
         driver.execute_script("""
         const d = [...document.querySelectorAll('div[role=button]')]
