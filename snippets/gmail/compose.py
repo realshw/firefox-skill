@@ -11,6 +11,8 @@ exec(open("snippets/gmail/attach.py").read())
 GMAIL_BASE = "https://mail.google.com/mail/u/0/"
 
 _GMAIL_COMPOSE_JS = """
+// A draft the user closed stays in the DOM at zero size, so the Send key is picked among the visible ones
+// only. Its label is "Send" on a fresh compose and "Send and archive" inside an open conversation.
 const box = document.querySelector('div[aria-label="Message Body"]');
 if (!box) return null;
 const send = [...document.querySelectorAll('div[role=button]')]

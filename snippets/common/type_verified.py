@@ -8,6 +8,8 @@ from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.keys import Keys
 
 _JS_ATTACH = r"""
+// One observer per page, re-attached to whichever element is asked for: the site's composer is rebuilt
+// on every message, and a listener left on the old node counts nothing.
 const el = arguments[0];
 if (!window.__inputObs || !window.__inputObs.alive) {
   window.__inputObs = {
@@ -16,6 +18,8 @@ if (!window.__inputObs || !window.__inputObs.alive) {
       if (!t || t === this._el) return;
       this.detach();
       this._el = t;
+      // compositionend is in the list because an IME (Chinese, Japanese) fires no input until it commits:
+      // counting input alone reports 0 events for text that did land.
       this._h = () => { this.received++; this.lastEvent = Date.now(); };
       for (const ev of ['beforeinput', 'input', 'compositionend'])
         t.addEventListener(ev, this._h, true);
@@ -33,6 +37,8 @@ return window.__inputObs.received;
 """
 
 _JS_CARET_END = r"""
+// Put the caret at the end of what is already there, so retyping appends the missing tail instead of
+// landing in the middle of it. A textarea has setSelectionRange; a contenteditable needs a collapsed Range.
 const el = arguments[0];
 el.focus();
 if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') {
@@ -49,6 +55,8 @@ return true;
 """
 
 _JS_CLEAR = r"""
+// Empty the composer: a textarea empties through .value, a contenteditable only through a selection
+// covering its contents plus execCommand('delete'). The length it returns is the read-back proof.
 const el = arguments[0];
 el.focus();
 if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') {
@@ -64,6 +72,7 @@ document.execCommand('delete');
 return (el.innerText || '').length;
 """
 
+# -1, not 0: "no observer" and "an observer that saw nothing" must not read alike.
 _JS_RECEIVED = "return window.__inputObs ? window.__inputObs.received : -1"
 
 

@@ -29,6 +29,9 @@ GMAIL_PANEL_MARKERS = {
 # its inputs after a base64 id that differs per account and per session, and leaves the notification-sound
 # <select> with no name at all.
 _CONTROLS_JS = r"""
+// One line per control, and a radio group folds into its one checked line: that is what makes two accounts
+// on the same option produce identical dumps. The row is the label - closest('tr') - because the inputs
+// themselves carry no text of their own.
 var out = [];
 document.querySelectorAll('input[type=checkbox],input[type=radio],select').forEach(function(el){
   var tr = el.closest('tr');

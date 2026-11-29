@@ -9,6 +9,9 @@ exec(open("snippets/common/wait_js.py").read())
 _GITHUB_KINDS = ('repositories', 'code', 'issues', 'pullrequests', 'users', 'discussions')
 
 _GITHUB_ROWS_JS = """
+// The result list's children include an "InfoBar" banner above the rows, and it carries a link or two of
+// its own - filter it out by class name (a string here, an SVGAnimatedString on some icons) or the first
+// row of every search reads as the result count instead of a hit.
 const list = document.querySelector('[data-testid="results-list"]');
 if (!list) return [];
 const rows = [...list.children].filter(el => !/InfoBar/i.test(typeof el.className === 'string' ? el.className : ''));

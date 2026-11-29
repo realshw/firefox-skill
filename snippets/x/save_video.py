@@ -12,6 +12,8 @@ X_CHUNK = 4 * 1024 * 1024  # per-fetch slice; base64 of this is ~5.5 MB on the w
 X_SYNDICATION_URL = "https://cdn.syndication.twimg.com/tweet-result?id=%s&token=%s"
 
 X_FETCH_RANGE_JS = r"""
+// One slice per call: the Range header bounds what the browser has to buffer, and content-range in the
+// reply says how many bytes the file has in total. Late resolutions are dropped, never called twice.
 const url = arguments[0], start = arguments[1], end = arguments[2];
 const done = arguments[arguments.length - 1];
 let finished = false;
@@ -27,6 +29,8 @@ fetch(url, {headers: {'Range': 'bytes=' + start + '-' + end}}).then(r => r.blob(
 """
 
 X_FETCH_TEXT_JS = r"""
+// The syndication endpoint answers JSON as text; 20 s is enough for it and short enough that a blocked
+// request does not hold the block open.
 const url = arguments[0], done = arguments[arguments.length - 1];
 let finished = false;
 const fin = o => { if (!finished) { finished = true; done(o); } };

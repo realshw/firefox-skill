@@ -22,6 +22,8 @@ document.querySelectorAll('article[data-testid=result]').forEach(a => {
   let snippet = clean(body && body.innerText);
   let time = '';
   if (body) {
+    // The date has no class of its own: it is the leaf span whose text parses as one. It also leads the
+    // snippet text, so it is cut off the front or every result would start with its own date.
     const d = [...body.querySelectorAll('span')].find(e => !e.children.length && DATE.test(clean(e.textContent)));
     if (d) {
       time = clean(d.textContent);

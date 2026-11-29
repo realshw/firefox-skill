@@ -10,6 +10,8 @@ exec(open("snippets/common/wait_stable.py").read())
 
 DEEPSEEK_JS_COUNT = "return document.querySelectorAll('div.ds-assistant-message-main-content').length"
 DEEPSEEK_JS_TEXT = """
+// The same selector also matches the "thinking" panel, the typing cursor and the message toolbar, and those
+// mount before the answer does - each with text of its own. Drop them by class, then take the last one left.
 const nodes = [...document.querySelectorAll('div.ds-assistant-message-main-content')];
 const denylist = ['thinking', 'typing', 'cursor', 'toolbar', 'timestamp'];
 const ok = nodes.filter(n =>

@@ -7,6 +7,8 @@ import time
 PDF_TEXT = os.path.join(tempfile.gettempdir(), 'pdf_text.txt')
 
 _PDF_JS = """
+// pdf.js hands out text per page through an async api, so the whole read is an async IIFE: the callback
+// must fire exactly once, on every path including the throw. hasEOL is the only line break the items carry.
 const cb = arguments[arguments.length - 1];
 const want = arguments[0];
 (async () => {

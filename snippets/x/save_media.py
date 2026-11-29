@@ -6,6 +6,8 @@ import re
 import tempfile
 
 X_FETCH_JS = r"""
+// One callback, ever: execute_async_script hangs until it fires, and fetch can resolve after the timeout
+// has already answered. FileReader, not r.text(), because the bytes must survive as base64.
 const url = arguments[0], done = arguments[arguments.length - 1];
 let finished = false;
 const fin = o => { if (!finished) { finished = true; done(o); } };
@@ -19,6 +21,8 @@ fetch(url).then(r => r.blob().then(b => {
 """
 
 X_MEDIA_JS = r"""
+// A quoted tweet carries its own tweetPhoto inside the same article; the quote box is the divider, and its
+// photos are dropped or every quote of a picture post saves the quoted picture too.
 const i = arguments[0];
 const arts = [...document.querySelectorAll('article[data-testid="tweet"]')];
 const a = arts[i];

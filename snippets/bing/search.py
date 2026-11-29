@@ -32,6 +32,8 @@ document.querySelectorAll('#b_results > li.b_algo').forEach(li => {
   const cite = li.querySelector('cite');
   let snippet = clean(body && body.textContent);
   let date = '';
+  // Bing glues the date onto the snippet as "3 days ago · rest", so it is cut off only when the head
+  // before the separator really parses as a date - a snippet of its own may hold " · " mid-sentence.
   const cut = snippet.indexOf(' · ');
   if (cut > 0 && DATE.test(snippet.slice(0, cut))) {
     date = snippet.slice(0, cut);

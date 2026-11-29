@@ -16,6 +16,7 @@ NVIDIA_INDEX_JS = r"""
 const clean = s => (s || '').replace(/\s+/g, ' ').trim();
 const out = [];
 document.querySelectorAll('.index-item').forEach(li => {
+  // The title anchor has its own class; the fallback catches a card whose title block is a video teaser.
   const a = li.querySelector('.index-item-text-title a') || li.querySelector('a[href*="/news/"]');
   const date = li.querySelector('.index-item-text-info-date');
   const body = li.querySelector('.index-item-text-description');

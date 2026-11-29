@@ -9,6 +9,8 @@ _GITHUB_BACKDROP = "[class*=Dialog-Backdrop]"
 _GITHUB_DESC = 'input[placeholder="Short description of this repository"], input[maxlength="350"]'
 
 _GITHUB_STATE_JS = """
+// Sections are named by their visible label, never by checkbox id: the ids are React-generated. The
+// description reads off the sidebar, not the dialog, so a caller can report what was there before.
 const out = {desc: null, sections: {}};
 const d = document.querySelector('p[class*=SidebarAbout-module]');
 out.desc = d ? d.innerText.trim() : null;
@@ -42,6 +44,8 @@ def _github_set_desc(driver, text):
         """
     const box = document.querySelector(arguments[1]);
     if (!box) return null;
+    // React keeps its own copy of the value: assigning box.value leaves that copy stale and Save posts
+    // the old text. The prototype setter plus input/change events is what React listens to.
     const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
     box.focus();
     set.call(box, arguments[0]);
