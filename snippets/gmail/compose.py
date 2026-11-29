@@ -7,39 +7,17 @@ from selenium.webdriver.common.keys import Keys
 exec(open("snippets/common/site_tab.py").read())
 exec(open("snippets/common/wait_js.py").read())
 exec(open("snippets/gmail/attach.py").read())
+exec(open("snippets/gmail/draft.py").read())
 
 GMAIL_BASE = "https://mail.google.com/mail/u/0/"
 
 _GMAIL_COMPOSE_JS = """
-// Drafts the user closed stay in the DOM at zero size, so the Send key is picked among the visible ones
-// only. That label is "Send" on a fresh compose and "Send and archive" inside an open conversation.
+// What the draft holds now: the body as typed, and the subject line the box was given.
 const box = document.querySelector('div[aria-label="Message Body"]');
 if (!box) return null;
-const send = [...document.querySelectorAll('div[role=button]')]
-  .filter(e => e.getBoundingClientRect().width > 0)
-  .map(e => (e.getAttribute('aria-label') || '').trim())
-  .find(l => /^Send/.test(l)) || '';
-return {send: send,
-        body: box.innerText,
+return {body: box.innerText,
         subject: [...document.querySelectorAll('input[name=subjectbox]')].map(e => e.value)};
 """
-
-
-def _gmail_discard(driver):
-    """Throw the open compose away, answering Gmail's "Discard draft?" prompt when it appears."""
-    driver.execute_script("""
-    const d = [...document.querySelectorAll('div[role=button]')]
-      .filter(e => /Discard draft/.test(e.getAttribute('aria-label') || '')
-                   && e.getBoundingClientRect().width > 0).pop();
-    if (d) d.click();
-    """)
-    time.sleep(1)
-    driver.execute_script("""
-    const ok = [...document.querySelectorAll('div[role=dialog] div[role=button]')]
-      .find(e => /^(Discard|OK|Yes)/i.test(e.innerText.trim()));
-    if (ok) ok.click();
-    """)
-    time.sleep(1)
 
 
 def gmail_compose(driver, to, subject, body, dry_run=True, files=None, timeout=20):
@@ -76,16 +54,15 @@ def gmail_compose(driver, to, subject, body, dry_run=True, files=None, timeout=2
     if chips:
         print("GMAIL_COMPOSE: attached %r" % (chips, ))
     state = driver.execute_script(_GMAIL_COMPOSE_JS)
-    print("GMAIL_COMPOSE: to=%r subject=%r send=%r" % (to, subject, state["send"]))
+    send = gmail_send_button(driver)
+    label = send.get_attribute("aria-label") if send else ''
+    print("GMAIL_COMPOSE: to=%r subject=%r send=%r" % (to, subject, label))
     if dry_run:
-        _gmail_discard(driver)
+        gmail_discard(driver)
         print("GMAIL_COMPOSE: dry_run - draft discarded, nothing sent")
         return False
-    button = driver.execute_script("""
-    return [...document.querySelectorAll('div[role=button]')]
-      .find(e => /^Send/.test((e.getAttribute('aria-label') || '').trim())
-                 && e.getBoundingClientRect().width > 0) || null;
-    """)
+    button = gmail_send_button(driver)
+    print("GMAIL_COMPOSE: sending via %r" % button.get_attribute("aria-label"))
     button.click()
     time.sleep(3)
     print("GMAIL_COMPOSE: %s" % (driver.execute_script("const a=document.querySelector('div[role=alert],span.bAq');"

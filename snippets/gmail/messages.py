@@ -7,6 +7,7 @@ from urllib.parse import quote
 exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/wait_js.py").read())
 exec(open("snippets/gmail/attach.py").read())
+exec(open("snippets/gmail/draft.py").read())
 
 GMAIL_BASE = "https://mail.google.com/mail/u/%s/"
 
@@ -109,22 +110,12 @@ def gmail_reply(driver, body="", dry_run=True, files=None, timeout=20):
     if chips:
         print("GMAIL_REPLY: attached %r" % (chips, ))
     if dry_run:
-        driver.execute_script("""
-        const d = [...document.querySelectorAll('div[role=button]')]
-          .filter(e => /Discard draft/.test(e.getAttribute('aria-label') || '')
-                       && e.getBoundingClientRect().width > 0).pop();
-        if (d) d.click();
-        """)
-        time.sleep(1)
+        gmail_discard(driver)
         print("GMAIL_REPLY: dry_run - draft discarded, nothing sent")
         return False
-    button = driver.execute_script("""
-    return [...document.querySelectorAll('div[role=button]')]
-      .find(e => /^Send/.test((e.getAttribute('aria-label') || '').trim())
-                 && e.getBoundingClientRect().width > 0) || null;
-    """)
     # The split button on a reply can read "Send and archive", which archives the thread as part of the
     # send - printed, never assumed.
+    button = gmail_send_button(driver)
     print("GMAIL_REPLY: sending via %r" % button.get_attribute("aria-label"))
     button.click()
     time.sleep(3)
