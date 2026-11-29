@@ -61,6 +61,7 @@ description: >-
 - Give every non-private function a docstring: what it hands back, and the traps it was written to avoid.
 - Pull in what it needs with `exec(open("snippets/<site>/<file>.py").read())` lines.
 - Site code and its DOM quirks go in `snippets/<site>/`; shared code goes in `snippets/common/`.
+- Element handles are snapshots: re-query after every action, and treat a stale one as "not yet".
 - Name as the library does: `SITE_NOUN` constant, `site_verb_noun(driver, ...)` function.
 - Prefix `_` on anything only its own file calls; those helpers need no docstring.
 - Save what will run again as a snippet, without being asked.
