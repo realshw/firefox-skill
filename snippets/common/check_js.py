@@ -3,7 +3,7 @@
 import ast
 import os
 
-# A blob worth compiling is a page script: it queries the DOM, calls back to the driver, or reads window.
+# Blobs worth compiling are page scripts: they query the DOM, call back to the driver, or read window.
 _JS_MARKS = ("querySelector", "arguments", "document.", "fetch(", "=>", "window.")
 # Python's %-formatting makes a template out of otherwise-valid JS (_X_LABEL_JS holds %d/%s): not JS yet.
 _JS_PLACEHOLDERS = ("%s", "%d", "%r", "%f")

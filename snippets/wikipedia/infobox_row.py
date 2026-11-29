@@ -15,7 +15,7 @@ def wikipedia_read_infobox_row(driver, label, flags=re.I, timeout=15):
     first, with "(interim)"/"(acting)" and the other posts written inline. Every matching row is returned in
     "rows", so a "Key people" answer keeps the whole list and not the first name found. The label is matched
     against the th's text, never the whole infobox: "CEO" appears in many values ("former CEO of Cooley").
-    A missing row prints NO INFOBOX ROW and returns {"label": ..., "value": "", "rows": []} — an article
+    Missing rows print NO INFOBOX ROW and return {"label": ..., "value": "", "rows": []} — an article
     whose infobox has no such field says nothing about who holds the post, so read the lead and body next.
     """
     ok = wait_js(driver, "!!document.querySelector('table.infobox')", timeout, 0.5)

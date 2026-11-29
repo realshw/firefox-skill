@@ -9,7 +9,7 @@ exec(open("snippets/bilibili/api.py").read())
 def bilibili_fetch_video_meta(driver, vids, out_path=None):
     """The same list with tname/desc/tags filled in; each entry needs 'avid' and gets its 'bvid' resolved.
 
-    A missing or empty bvid is looked up. Tags are the deciding signal when reshuffling — tname is empty
+    Missing or empty bvids are looked up. Tags are the deciding signal when reshuffling — tname is empty
     these days, and a title alone routinely points at the wrong folder. API: GET /x/web-interface/view?aid=,
     GET /x/tag/archive/tags?bvid=
     """

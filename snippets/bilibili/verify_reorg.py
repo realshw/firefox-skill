@@ -55,7 +55,7 @@ def bilibili_verify_reorg(driver, baseline, out_path=None):
         print('NEW ITEMS', len(new), '- favourited after the baseline')
     if dup:
         print('DUP', dup)
-    # A duplicate that was already in the baseline predates this reorg, so it does not fail it.
+    # Duplicates already in the baseline predate this reorg, so they do not fail it.
     ok = not lost and all(a in before_dup for a in dup)
     print('TOTAL', len(now_flat), '| unique', len(now_ids), '| lost', len(lost), '| new', len(new), '| dup', len(dup))
     print('REORG:', 'ALL GOOD' if ok else 'CHECK NEEDED')

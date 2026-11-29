@@ -59,7 +59,7 @@ def nvidia_list_releases(driver, pages=1, timeout=20):
 def nvidia_find_releases(driver, pattern, pages=5, flags=re.I):
     """Releases whose title or summary matches `pattern` (a regex), searched over the newest `pages` pages.
 
-    An empty list means the index says nothing about it — read the release itself before concluding that
+    Nothing found means the index says nothing about it — read the release itself before concluding that
     a topic was never announced, because a summary can omit what the document states.
     """
     rx = re.compile(pattern, flags)
@@ -69,7 +69,7 @@ def nvidia_find_releases(driver, pattern, pages=5, flags=re.I):
 
 
 def nvidia_read_release(driver, url, timeout=20):
-    """A press release as {title, date, text}: the page's own headline, dateline and body text.
+    """One press release as {title, date, text}: the page's own headline, dateline and body text.
 
     The body is innerText of the document, not a single container — the newsroom nests the release in
     wrappers that change per layout, and the template's nav/footer sit around it. Use the returned text

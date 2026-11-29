@@ -10,7 +10,7 @@ exec(open("snippets/gmail/attach.py").read())
 
 GMAIL_BASE = "https://mail.google.com/mail/u/%s/"
 
-# A row carries its subject in .y6; rows of the list Gmail navigated away from stay in the DOM, hidden.
+# Each row carries its subject in .y6; rows of the list Gmail navigated away from stay in the DOM, hidden.
 _GMAIL_ROWS_JS = """
 const out = [];
 document.querySelectorAll('tr.zA').forEach((tr, i) => {
@@ -64,7 +64,7 @@ def gmail_open(driver, index=None, subject_contains=None, timeout=25):
     """Body text of the newest message in the opened conversation; picks the row by index or by subject.
 
     Rows are located on the results page already loaded, then clicked through JS: WebDriver's click throws
-    ElementNotInteractable on Gmail's synthetic rows. A conversation opens as #<search>/<thread id>, which
+    ElementNotInteractable on Gmail's synthetic rows. The conversation opens as #<search>/<thread id>, which
     is the receipt that the right one opened.
     """
     rows = driver.execute_script(_GMAIL_ROWS_JS)
@@ -124,8 +124,8 @@ def gmail_reply(driver, body="", dry_run=True, files=None, timeout=20):
       .find(e => /^Send/.test((e.getAttribute('aria-label') || '').trim())
                  && e.getBoundingClientRect().width > 0) || null;
     """)
-    # A reply's split button can read "Send and archive", which archives the thread as part of the send -
-    # printed, never assumed.
+    # The split button on a reply can read "Send and archive", which archives the thread as part of the
+    # send - printed, never assumed.
     print("GMAIL_REPLY: sending via %r" % button.get_attribute("aria-label"))
     button.click()
     time.sleep(3)

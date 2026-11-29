@@ -68,7 +68,7 @@ def shown(path):
 
 
 def row(path, text):
-    """One listing row: path, then what it does. A docstring that opens with its own file name loses it."""
+    """One listing row: path, then what it does. Docstrings that open with their own file name lose it."""
     for prefix in (path.name + " — ", path.stem + " — "):
         if text.startswith(prefix):
             text = text[len(prefix):]
