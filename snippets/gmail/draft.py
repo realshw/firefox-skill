@@ -35,7 +35,7 @@ def gmail_send_button(driver):
 def gmail_discard(driver):
     """Throw the open compose away, answering Gmail's "Discard draft?" prompt when it appears.
 
-    An empty draft closes without the prompt, so the confirmation is looked for and clicked only when there.
+    Empty drafts close without the prompt, so the confirmation is clicked only when it shows.
     """
     driver.execute_script(_GMAIL_DISCARD_JS)
     time.sleep(1)
