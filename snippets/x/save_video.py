@@ -8,6 +8,8 @@ import tempfile
 import time
 from urllib.parse import urljoin
 
+exec(open("snippets/x/tweet_id.py").read())
+
 X_CHUNK = 4 * 1024 * 1024  # per-fetch slice; base64 of this is ~5.5 MB on the wire
 X_SYNDICATION_URL = "https://cdn.syndication.twimg.com/tweet-result?id=%s&token=%s"
 
@@ -48,33 +50,6 @@ if (b) b.click();
 const p = document.querySelector('pre#rawdata') || document.querySelector('pre');
 return p ? p.textContent : null;
 """
-
-
-# Status/timeline pages mount their articles a beat after driver.get() returns: reading index 0 too
-# early reports NO_TWEET while the DOM is still empty, which looks exactly like "this post has no
-# video". Poll for the article instead of sleeping a guessed 3 s.
-def _x_wait_articles(driver, index, timeout=15):
-    end = time.time() + timeout
-    while time.time() < end:
-        n = driver.execute_script("return document.querySelectorAll('article[data-testid=\"tweet\"]').length")
-        if n and n > index:
-            return True
-        time.sleep(0.5)
-    return False
-
-
-def x_read_tweet_id(driver, index=0):
-    """The status id of article `index`, or None while it has not mounted."""
-    _x_wait_articles(driver, index)
-    try:
-        return driver.execute_script(
-            "const a = document.querySelectorAll('article[data-testid=\"tweet\"]')[arguments[0]];"
-            "if (!a) return null;"
-            "const l = a.querySelector('a[href*=\"/status/\"]');"
-            "const m = l && (l.getAttribute('href') || '').match(/status\\/(\\d+)/);"
-            "return m ? m[1] : null;", index)
-    except Exception:  # the id only names the saved file: a page mid-render must not fail the save
-        return None
 
 
 def _x_read_syndication(driver, tid, timeout=25):

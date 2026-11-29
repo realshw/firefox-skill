@@ -5,6 +5,8 @@ import os
 import re
 import tempfile
 
+exec(open("snippets/x/tweet_id.py").read())
+
 X_FETCH_JS = r"""
 // One callback, ever: execute_async_script hangs until it fires, and fetch can resolve after the timeout
 // has already answered. FileReader, not r.text(), because the bytes must survive as base64.
@@ -32,18 +34,6 @@ const imgs = [...a.querySelectorAll('[data-testid="tweetPhoto"] img')]
     .filter(img => !(quoteBox && quoteBox.contains(img)));
 return imgs.map(img => ({url: img.src, alt: img.getAttribute('alt') || ''}));
 """
-
-
-def _x_read_tweet_id(driver, index):
-    try:
-        return driver.execute_script(
-            "const a = document.querySelectorAll('article[data-testid=\"tweet\"]')[arguments[0]];"
-            "if (!a) return null;"
-            "const l = a.querySelector('a[href*=\"/status/\"]');"
-            "const m = l && (l.getAttribute('href') || '').match(/status\\/(\\d+)/);"
-            "return m ? m[1] : null;", index)
-    except Exception:  # the id only names the saved file: a page mid-render must not fail the save
-        return None
 
 
 def x_list_media(driver, index=0):
@@ -87,7 +77,7 @@ def x_save_media(driver, index=0, out_dir=None, want_orig=True, dry_run=False):
     if not items:
         print("NO_MEDIA: article %d has no photo (text-only, or its media is in a quoted tweet)" % index)
         return []
-    tid = _x_read_tweet_id(driver, index) or "notweet"
+    tid = x_read_tweet_id(driver, index) or "notweet"
     if dry_run:
         for i, it in enumerate(items, 1):
             print("DRY: %s | alt: %s" % (it["url"], it["alt"] or "(none)"))
