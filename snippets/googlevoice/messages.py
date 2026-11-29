@@ -8,6 +8,8 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 
+exec(open("snippets/common/site_tab.py").read())
+
 GOOGLEVOICE_BASE = "https://voice.google.com"
 GOOGLEVOICE_MESSAGES_URL = GOOGLEVOICE_BASE + "/u/%d/messages"
 GOOGLEVOICE_THREAD_ITEM = "gv-thread-list-item"
@@ -25,11 +27,10 @@ def googlevoice_account_tab(driver, account):
     Each signed-in Voice account lives in its own tab; the account index is the
     only thing that tells two Messages tabs apart, so never match on title.
     """
-    for handle in driver.window_handles:
-        driver.switch_to.window(handle)
-        if "/u/%d/" % account in driver.current_url:
-            return handle
-    raise RuntimeError("no Google Voice tab for account /u/%d" % account)
+    handle = tab_with(driver, "/u/%d/" % account)
+    if not handle:
+        raise RuntimeError("no Google Voice tab for account /u/%d" % account)
+    return handle
 
 
 def googlevoice_read_thread(driver, account, name=None):

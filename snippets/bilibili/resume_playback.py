@@ -2,6 +2,7 @@
 
 import json
 
+exec(open("snippets/common/site_tab.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
 
@@ -20,17 +21,7 @@ def bilibili_resume_playback(driver):
 
     orig = driver.current_window_handle
     try:
-        found = False
-        for h in driver.window_handles:
-            driver.switch_to.window(h)
-            try:
-                url = driver.current_url or ''
-            except Exception:
-                continue  # privileged tabs (about:*) reject the query — don't let them break the scan before the target
-            if '/video/' in url or '/bangumi/play/' in url:
-                found = True
-                break
-        if not found:
+        if not tab_with(driver, ('/video/', '/bangumi/play/')):
             print('NO_VIDEO_TAB')
             return
         print('TAB:', driver.title[:60])
@@ -55,7 +46,4 @@ def bilibili_resume_playback(driver):
     finally:
         # the video tab is the user's: leave the session where it was, or its next navigation replaces
         # the page the user is watching.
-        try:
-            driver.switch_to.window(orig)
-        except Exception:  # the tab the block started on may be gone; the work is done either way
-            pass
+        switch_to(driver, orig)

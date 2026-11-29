@@ -4,6 +4,7 @@ import os
 import time
 
 exec(open("snippets/common/save_text.py").read())
+exec(open("snippets/common/site_tab.py").read())
 exec(open("snippets/common/wait_js.py").read())
 
 
@@ -27,9 +28,7 @@ def github_read_in_tab(driver, url, settle=1.2, timeout=30):
         return text, ctype
     finally:
         try:
-            if orig in driver.window_handles:
-                driver.switch_to.window(orig)
-            else:
+            if not switch_to(driver, orig):
                 print("READ_TAB: the tab we came from is gone - staying on the fetched page")
         except Exception:
             pass  # the session itself is gone; nothing left to switch to

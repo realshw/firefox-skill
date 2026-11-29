@@ -9,20 +9,12 @@ CLOUDMUSIC_PLAYER_URL = "https://music.163.com/st/webplayer"
 def _cloudmusic_find_player(driver):
     """Handle of an open player tab (focus ends there), or None with focus put back."""
     orig = driver.current_window_handle
-    for h in driver.window_handles:
-        if h == orig:
-            continue
-        try:
-            driver.switch_to.window(h)
-            if (driver.current_url or "").startswith(CLOUDMUSIC_PLAYER_URL):
-                print("ADOPTED:", h[:12])
-                return h
-        except Exception:
-            continue  # privileged, or discarded since the scan started
-    try:
-        driver.switch_to.window(orig)
-    except Exception:  # the tab the block started on may be gone; the work is done either way
-        pass
+    handle = tab_with(driver, CLOUDMUSIC_PLAYER_URL)
+    if handle:
+        if handle != orig:
+            print("ADOPTED:", handle[:12])
+        return handle
+    switch_to(driver, orig)
     return None
 
 

@@ -8,6 +8,7 @@ import tempfile
 import time
 from urllib.parse import urljoin
 
+exec(open("snippets/common/site_tab.py").read())
 exec(open("snippets/x/tweet_id.py").read())
 
 X_CHUNK = 4 * 1024 * 1024  # per-fetch slice; base64 of this is ~5.5 MB on the wire
@@ -75,8 +76,7 @@ def _x_read_syndication(driver, tid, timeout=25):
         print("SYNDICATION_FAILED:", type(e).__name__, e)
         return None
     finally:
-        if current in driver.window_handles:
-            driver.switch_to.window(current)
+        switch_to(driver, current)
 
 
 def x_read_video_info(driver, index=0, tid=None):
