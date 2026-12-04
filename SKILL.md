@@ -18,8 +18,8 @@ description: >-
 
 ## Find: what exists already
 
-- `scripts/help.py snippets` lists the sites this skill covers.
-- `scripts/help.py snippets/<site>` gives each snippet's path and the docstring it opens with.
+- `scripts/help.py snippets` lists the sites this skill covers, each with the heading its folder carries.
+- `scripts/help.py snippets/<site>` gives the folder's heading, then each snippet's path and the docstring it opens with.
 - `scripts/help.py snippets/common` does the same for the shared helpers.
 - `scripts/help.py snippets/<site>/<file>.py` lists one file's non-private callables: signature, then docstring.
 - Read the file, not just its line.
@@ -61,6 +61,7 @@ description: >-
 - Give every non-private function a docstring: what it hands back, and the traps it was written to avoid.
 - Pull in what it needs with `exec(open("snippets/<site>/<file>.py").read())` lines.
 - Site code and its DOM quirks go in `snippets/<site>/`; shared code goes in `snippets/common/`.
+- Each site folder's heading is the docstring of its `__init__.py`, which holds nothing else; write it when the folder is new.
 - Element handles are snapshots: re-query after every action, and treat a stale one as "not yet".
 - Name as the library does: `SITE_NOUN` constant, `site_verb_noun(driver, ...)` function.
 - Prefix `_` on anything only its own file calls; those helpers need no docstring.

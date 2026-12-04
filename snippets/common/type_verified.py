@@ -38,7 +38,7 @@ return window.__inputObs.received;
 
 _JS_CARET_END = r"""
 // Put the caret at the end of what is already there, so retyping appends the missing tail instead of
-// landing in the middle of it. A textarea has setSelectionRange; a contenteditable needs a collapsed Range.
+// landing in the middle of it. Textareas take setSelectionRange; a contenteditable needs a collapsed Range.
 const el = arguments[0];
 el.focus();
 if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') {

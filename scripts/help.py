@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """help.py — say what a directory or a snippet offers, without opening it.
 
-    scripts/help.py snippets/                  the sites this skill covers
-    scripts/help.py snippets/<site>/           one line per snippet: path — what it does
+    scripts/help.py snippets/                  the sites this skill covers, with the heading each carries
+    scripts/help.py snippets/<site>/           the site's heading, then one line per snippet: path — what it does
     scripts/help.py snippets/<site>/<file>.py  the callables it defines: signature + docstring
 
 The source is parsed, never imported or run, so this works on a snippet that would need a browser. The
 docstring a file opens with is what answers "is there already a snippet for this?", and the same parse
-hands back every non-private function's signature and docstring.
+hands back every non-private function's signature and docstring. Every folder's heading is the docstring of
+its __init__.py, which holds nothing else.
 """
 
 import ast
@@ -16,11 +17,12 @@ import sys
 
 PROG = pathlib.Path(__file__).name
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+INIT = "__init__.py"
 
 USAGE = f"""usage: {PROG} <path>
 
-  snippets/                  the sites, and how many snippets each holds
-  snippets/<site>/           each .py file there, with the docstring it opens with
+  snippets/                  the sites, what each covers, and how many snippets it holds
+  snippets/<site>/           the site's heading, then each .py file with the docstring it opens with
   snippets/<site>/<file>.py  each non-private function in it, with its signature and docstring
 
 Prints paths relative to the skill root, so a line copies straight into
@@ -77,8 +79,17 @@ def row(path, text):
 
 
 def snippets_in(directory):
-    """The .py files directly under directory, by name."""
-    return sorted(p for p in directory.glob("*.py") if p.is_file())
+    """The .py files directly under directory, by name — a folder's __init__.py is its heading, not a snippet."""
+    return sorted(p for p in directory.glob("*.py") if p.is_file() and p.name != INIT)
+
+
+def heading(directory):
+    """The folder's own heading, from its __init__.py docstring; "" when it has none."""
+    path = directory / INIT
+    if not path.is_file():
+        return ""
+    tree = parse(path)
+    return summary(tree) if tree else ""
 
 
 def callables(node, prefix=""):
@@ -98,20 +109,23 @@ def signature(name, node):
 
 
 def list_sites(directory):
-    """One row per subdirectory: its name and how many snippets it holds."""
+    """One row per subdirectory: its name, how many snippets it holds, and the heading it carries."""
     sites = sorted(d for d in directory.iterdir() if d.is_dir() and not d.name.startswith("."))
     width = max((len(d.name) for d in sites), default=0)
     total = 0
     for site in sites:
         n = len(snippets_in(site))
         total += n
-        print(f"{site.name:<{width}}  {n}")
+        print(f"{site.name:<{width}}  {n}  {heading(site)}".rstrip())
     print(f"SITES {len(sites)}, SNIPPETS {total}")
     return 0
 
 
 def list_snippets(directory):
-    """One row per .py file: its path and the docstring it opens with."""
+    """The folder's heading, then one row per .py file: its path and the docstring it opens with."""
+    text = heading(directory)
+    if text:
+        print(f"{shown(directory)} — {text}")
     files = snippets_in(directory)
     for path in files:
         tree = parse(path)
@@ -155,7 +169,7 @@ def main():
         if target.suffix != ".py":
             return fail(f"not a .py file: {sys.argv[1]}")
         return list_callables(target)
-    if snippets_in(target):
+    if snippets_in(target) or heading(target):
         return list_snippets(target)
     if any(d.is_dir() for d in target.iterdir()):
         return list_sites(target)
