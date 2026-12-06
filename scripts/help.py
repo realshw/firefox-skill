@@ -109,15 +109,18 @@ def signature(name, node):
 
 
 def list_sites(directory):
-    """One row per subdirectory: its name, how many snippets it holds, and the heading it carries."""
+    """One row per subdirectory: its name, how many snippets it holds, and the heading it carries.
+
+    Both leading columns are padded to their widest row, counts right-aligned, so every heading starts in the
+    same column whether its site holds 1 snippet or 16.
+    """
     sites = sorted(d for d in directory.iterdir() if d.is_dir() and not d.name.startswith("."))
-    width = max((len(d.name) for d in sites), default=0)
-    total = 0
-    for site in sites:
-        n = len(snippets_in(site))
-        total += n
-        print(f"{site.name:<{width}}  {n}  {heading(site)}".rstrip())
-    print(f"SITES {len(sites)}, SNIPPETS {total}")
+    rows = [(site, len(snippets_in(site))) for site in sites]
+    width = max((len(site.name) for site, _ in rows), default=0)
+    digits = max((len(str(n)) for _, n in rows), default=1)
+    for site, n in rows:
+        print(f"{site.name:<{width}}  {n:>{digits}}  {heading(site)}".rstrip())
+    print(f"SITES {len(rows)}, SNIPPETS {sum(n for _, n in rows)}")
     return 0
 
 
