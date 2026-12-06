@@ -73,6 +73,7 @@ description: >-
 ## Cite: every fact names its page
 
 - Unsure about a fact? Search first: [`bing_search()`](snippets/bing/search.py).
+- Check the current date and time before searching: "latest", "this year" and "now" mean nothing without it, and a page's own date says how old its facts are.
 - Read the results; do not compose the answer from recall.
 - Name the page, url and all, beside the fact it backs.
 
