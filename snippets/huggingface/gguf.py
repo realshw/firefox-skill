@@ -155,7 +155,7 @@ def hf_pick_sidecar(files, model, keyword, tag=''):
 def hf_gguf_plan(files, tag='', primary=''):
     """What -hf repo[:tag] resolves to: {'primary', 'shards', 'mmproj', 'mtp', 'dflash', 'eagle3', 'dspark', 'preset'}.
 
-    A 'preset.ini' at the repo root wins over everything and means router mode — llama-server then fetches
+    When a 'preset.ini' sits at the repo root it wins over everything and means router mode — llama-server then fetches
     only that file and reads the model list out of it, so primary stays ''. primary= names the file outright,
     which is what -hff does: the tag is then ignored for the model but still rounds up draft-model sidecars.
     Shards keep the repo's order, which is what the split naming already guarantees; sidecars the repo does

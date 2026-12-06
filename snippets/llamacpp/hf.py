@@ -10,7 +10,7 @@ def llamacpp_parse_hf_spec(spec):
 
     llama.cpp splits on every ':' and keeps parts[0] as the repo and the last part as the tag, then demands
     exactly two path segments, so a bare 'model' throws "invalid HF repo format, expected <user>/<model>[:quant]".
-    A copied url is not accepted either: 'https://huggingface.co/org/model' splits into 'https' and the rest.
+    Copied urls are not accepted either: 'https://huggingface.co/org/model' splits into 'https' and the rest.
     """
     parts = spec.split(':')
     repo, tag = parts[0], (parts[-1] if len(parts) > 1 else '')
@@ -43,7 +43,7 @@ def llamacpp_cache_dir():
 def llamacpp_cached_files(repo, cache_dir=None):
     """The repo's files already on disk at refs/main, the list --offline resolves against.
 
-    A cached repo that the API no longer answers for still works, because get_cached_files() reads this same
+    Cached repos that the API no longer answers for still work, because get_cached_files() reads this same
     snapshot tree; nothing here touches the network.
     """
     repo_path = os.path.join(cache_dir or llamacpp_cache_dir(), 'models--' + repo.replace('/', '--'))

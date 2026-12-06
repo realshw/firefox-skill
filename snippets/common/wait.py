@@ -9,7 +9,7 @@ def wait_value(read, accept=None, timeout=25, tick=0.5, stable_ticks=1, label=No
     The one loop under every wait here. `read` is a plain callable — a JS call, an element read — and its value
     counts once it is non-empty and, given `accept`, passes it. stable_ticks=1 ends on the first acceptable
     value; stable_ticks=n>1 needs n later reads equal to the one before it, so a reply still arriving never
-    looks settled. A read or accept that throws is "not yet", never a failure — the deadline decides — and
+    looks settled. When a read or accept throws, that is "not yet", never a failure — the deadline decides — and
     `label` only decides whether those throws are printed.
     """
     t0 = time.time()
@@ -45,14 +45,14 @@ def wait_value(read, accept=None, timeout=25, tick=0.5, stable_ticks=1, label=No
 
 
 def _run(driver, js, block):
-    """An expression wrapped so its value is returned, or a statement block that returns its own value."""
+    """Expression wrapped so its value is returned, or a statement block that returns its own value."""
     return driver.execute_script(js) if block else driver.execute_script("return (%s);" % js)
 
 
 def wait_js(driver, expr, timeout=25, tick=0.5):
     """True as soon as the JS expression evaluates truthy, False once timeout seconds pass.
 
-    The expression form of wait_value. A block that ends in `return` goes through as_expr() first. Pass a
+    The expression form of wait_value. Blocks that end in `return` go through as_expr() first. Pass a
     timeout when the site is slower than 25 s.
     """
     _, settled = wait_value(lambda: _run(driver, expr, False), timeout=timeout, tick=tick)

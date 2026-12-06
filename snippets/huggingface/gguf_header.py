@@ -83,7 +83,7 @@ def _value_at(data, off, kind):
 
 
 def gguf_header(driver, repo, path=None, limit=600000, hub="huggingface", kind="models"):
-    """A GGUF's metadata as {'version', 'tensor_count', 'kv'}, read from the head of the file.
+    """GGUF metadata as {'version', 'tensor_count', 'kv'}, read from the head of the file.
 
     path=None takes the file hf_pick_gguf() would load, the same one llama.cpp's -hf fetches. Parsing stops
     cleanly on a cut-off buffer (a big tokenizer array can run past `limit`) and returns the keys read so far,
