@@ -1,11 +1,10 @@
 """Read GitHub issue and PR threads, list issues, and edit, comment on or close one."""
 
 import re
-import time
 
 exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/type_verified.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 # The selectors the two editors share; the traps for each live in the function docstrings.
 _GITHUB_BODY_SEL = 'textarea[placeholder^="Type your description"]'
@@ -27,13 +26,12 @@ return b.length;
 
 def _github_wait_editor(driver, sel, timeout=60):
     """Wait for a body editor or comment box to mount and return the text it holds now."""
-    end = time.time() + timeout
-    while time.time() < end:
-        for el in driver.find_elements("css selector", sel):
-            if el.is_displayed():
-                return el.get_attribute('value') or ''
-        time.sleep(0.2)
-    raise RuntimeError("editor never opened: %s" % sel)
+    el, _ = wait_value(lambda: next((e for e in driver.find_elements("css selector", sel) if e.is_displayed()), None),
+                       timeout=timeout,
+                       tick=0.2)
+    if el is None:
+        raise RuntimeError("editor never opened: %s" % sel)
+    return el.get_attribute('value') or ''
 
 
 def _github_build_issue_url(url_or_num, slug=None):

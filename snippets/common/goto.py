@@ -3,7 +3,7 @@
 from selenium.common.exceptions import TimeoutException
 
 exec(open("snippets/common/site_tab.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 
 def goto(driver, url, timeout=25, tick=0.5):

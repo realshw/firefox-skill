@@ -4,8 +4,7 @@ import os
 import tempfile
 
 exec(open("snippets/common/save_text.py").read())
-exec(open("snippets/common/wait_js.py").read())
-exec(open("snippets/common/wait_stable.py").read())
+exec(open("snippets/common/wait.py").read())
 
 GROK_JS_COUNT = "return document.querySelectorAll('[data-testid=assistant-message]').length"
 GROK_JS_TEXT = """

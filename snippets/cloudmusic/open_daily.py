@@ -1,7 +1,7 @@
 """Leave cloudmusic's 每日推荐 list open."""
 
 exec(open("snippets/cloudmusic/open_rec.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 _CLOUDMUSIC_DAILY_JS = ('const t = document.querySelector("h1.recommend-title .recommend");'
                         'return !!t && t.innerText.includes("每日推荐");')

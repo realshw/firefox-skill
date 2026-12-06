@@ -1,7 +1,7 @@
 """Delete one of your own posts on X, with a guard on which post it is."""
 
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 X_CARET = 'article[data-testid="tweet"] [data-testid="caret"]'
 

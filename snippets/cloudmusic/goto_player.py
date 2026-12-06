@@ -1,7 +1,7 @@
 """Get the session onto the cloudmusic web player, mini bar and all."""
 
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 CLOUDMUSIC_PLAYER_URL = "https://music.163.com/st/webplayer"
 

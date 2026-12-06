@@ -3,7 +3,7 @@
 import re
 
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_stable.py").read())
+exec(open("snippets/common/wait.py").read())
 
 NVIDIA_NEWSROOM = "https://nvidianews.nvidia.com/news"
 

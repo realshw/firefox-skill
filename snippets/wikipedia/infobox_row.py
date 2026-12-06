@@ -4,7 +4,7 @@ import re
 
 from selenium.webdriver.common.by import By
 
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 
 def wikipedia_read_infobox_row(driver, label, flags=re.I, timeout=15):

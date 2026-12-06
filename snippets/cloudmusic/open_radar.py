@@ -1,7 +1,7 @@
 """Leave cloudmusic's 私人漫游 open."""
 
 exec(open("snippets/cloudmusic/open_rec.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 _CLOUDMUSIC_RADAR_JS = 'return document.body.innerText.includes("反复聆听你最爱的歌");'
 

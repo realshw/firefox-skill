@@ -1,7 +1,7 @@
 """Open an x.com profile page and count the tweets it mounts."""
 
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 X_USER_TABS = {"posts": "", "replies": "/with_replies", "media": "/media", "likes": "/likes"}
 

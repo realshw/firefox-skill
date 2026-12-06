@@ -2,7 +2,7 @@
 
 import time
 
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 _CLOUDMUSIC_SIDEBAR_JS = r"""
 // The sidebar is the left column, so left < 240 keeps the match off the content area that may carry the same

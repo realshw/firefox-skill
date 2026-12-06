@@ -3,7 +3,7 @@
 from selenium.webdriver.common.keys import Keys
 
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 X_BOX = '[data-testid="tweetTextarea_0"]'
 X_SEND = '[data-testid="tweetButtonInline"]'

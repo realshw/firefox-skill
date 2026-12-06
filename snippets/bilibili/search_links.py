@@ -3,8 +3,7 @@
 import urllib.parse
 
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_js.py").read())
-exec(open("snippets/common/wait_stable.py").read())
+exec(open("snippets/common/wait.py").read())
 
 
 def bilibili_search_links(driver, keyword, limit=40, timeout=30):

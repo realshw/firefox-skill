@@ -4,7 +4,7 @@ import re
 from urllib.parse import quote
 
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 _GITHUB_KINDS = ('repositories', 'code', 'issues', 'pullrequests', 'users', 'discussions')
 

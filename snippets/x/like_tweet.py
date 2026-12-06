@@ -2,7 +2,7 @@
 
 import json
 
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 X_LIKE = '[data-testid="like"], [data-testid="unlike"]'
 

@@ -5,7 +5,7 @@ import time
 from selenium.webdriver.common.keys import Keys
 
 exec(open("snippets/common/site_tab.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 exec(open("snippets/gmail/attach.py").read())
 exec(open("snippets/gmail/draft.py").read())
 

@@ -6,8 +6,7 @@ import tempfile
 import time
 
 exec(open("snippets/common/save_text.py").read())
-exec(open("snippets/common/wait_js.py").read())
-exec(open("snippets/common/wait_stable.py").read())
+exec(open("snippets/common/wait.py").read())
 
 DEEPSEEK_JS_COUNT = "return document.querySelectorAll('div.ds-assistant-message-main-content').length"
 DEEPSEEK_JS_TEXT = """

@@ -5,11 +5,11 @@ import json
 import os
 import re
 import tempfile
-import time
 from urllib.parse import urljoin
 
 exec(open("snippets/common/site_tab.py").read())
 exec(open("snippets/x/tweet_id.py").read())
+exec(open("snippets/common/wait.py").read())
 
 X_CHUNK = 4 * 1024 * 1024  # per-fetch slice; base64 of this is ~5.5 MB on the wire
 X_SYNDICATION_URL = "https://cdn.syndication.twimg.com/tweet-result?id=%s&token=%s"
@@ -64,14 +64,12 @@ def _x_read_syndication(driver, tid, timeout=25):
     # the new tab has focus, so driver.get() navigates it and leaves the tweet tab alone
     try:
         driver.get(X_SYNDICATION_URL % (tid, token))
-        end = time.time() + timeout
-        raw = None
-        while time.time() < end:
-            raw = driver.execute_script(X_RAW_JS)
-            if raw and raw.lstrip().startswith("{"):
-                break
-            time.sleep(0.5)
-        return json.loads(raw) if raw else None
+        # The page serves a document/error of its own first, so only a value that opens like JSON counts.
+        raw, _ = wait_value(lambda: driver.execute_script(X_RAW_JS),
+                            accept=lambda v: isinstance(v, str) and v.lstrip().startswith("{"),
+                            timeout=timeout,
+                            tick=0.5)
+        return json.loads(raw) if isinstance(raw, str) and raw.lstrip().startswith("{") else None
     except Exception as e:  # the syndication door is best-effort - the mp4 downloads from the page without it
         print("SYNDICATION_FAILED:", type(e).__name__, e)
         return None

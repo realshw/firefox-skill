@@ -3,7 +3,7 @@
 from urllib.parse import quote
 
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 
 def x_goto_search(driver, query, latest=True, timeout=25):

@@ -2,7 +2,7 @@
 
 from selenium.webdriver.common.keys import Keys
 
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 X_DIALOG_BOX = '[role="dialog"] [data-testid="tweetTextarea_0"]'
 X_POST = '[role="dialog"] [data-testid="tweetButton"]'

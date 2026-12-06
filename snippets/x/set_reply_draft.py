@@ -2,7 +2,7 @@
 
 from selenium.webdriver.common.keys import Keys
 
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 exec(open("snippets/x/reply_tweet.py").read())
 
 

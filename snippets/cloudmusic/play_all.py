@@ -2,7 +2,7 @@
 
 import json
 
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 # The mini bar's elapsed time is the only proof that sound is running: the pause icon is painted even when
 # the track is parked at PAUSED after a cold load.

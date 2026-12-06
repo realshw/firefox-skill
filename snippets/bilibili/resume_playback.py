@@ -3,7 +3,7 @@
 import json
 
 exec(open("snippets/common/site_tab.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 
 def bilibili_resume_playback(driver):

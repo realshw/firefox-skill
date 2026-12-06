@@ -1,9 +1,10 @@
 """Rewrite a GitHub repo's About description and homepage sections."""
 
+import json
 import time
 from selenium.webdriver.common.by import By
 
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 _GITHUB_BACKDROP = "[class*=Dialog-Backdrop]"
 _GITHUB_DESC = 'input[placeholder="Short description of this repository"], input[maxlength="350"]'
@@ -101,7 +102,13 @@ def github_edit_about(driver, new_desc=None, sections=None, timeout=20):
     save[-1].click()
     if not wait_js(driver, "!document.querySelector(%r)" % _GITHUB_BACKDROP, timeout):
         raise RuntimeError("dialog stayed open after Save — check the console for a failed request")
-    time.sleep(1)
+    if new_desc is not None:
+        # The backdrop goes on the server ack; the sidebar About repaints a beat later, so wait for the text
+        # that was saved instead of a second and hope.
+        wait_js(driver,
+                "((document.querySelector('p[class*=SidebarAbout-module]') || {}).innerText || '')"
+                ".trim() === %s" % json.dumps(new_desc.strip()),
+                timeout=10)
     after = driver.execute_script(_GITHUB_STATE_JS)
     print("ABOUT:", repr(before), "->", repr(after))
     return before, after

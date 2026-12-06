@@ -1,7 +1,7 @@
 """Print the first 30 posts of the x.com home timeline."""
 
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 exec(open("snippets/x/extract_tweets.py").read())
 
 

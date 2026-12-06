@@ -5,7 +5,7 @@ import tempfile
 
 exec(open("snippets/common/page_sections.py").read())
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 
 def freebsd_open_relnotes(driver, version='15.1', timeout=30, cache=True):

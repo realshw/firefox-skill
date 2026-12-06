@@ -3,7 +3,7 @@
 from urllib.parse import quote
 
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_stable.py").read())
+exec(open("snippets/common/wait.py").read())
 
 
 def grokipedia_goto_page(driver, title, timeout=60):

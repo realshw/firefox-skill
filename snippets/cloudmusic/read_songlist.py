@@ -4,7 +4,7 @@ import json
 
 from selenium.webdriver.common.by import By
 
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 _CLOUDMUSIC_FIRST_NUM_JS = ("(function(){const s = document.querySelector('div.tr div.td-num span');"
                             "return s ? (s.textContent || '').trim() : '';})()")

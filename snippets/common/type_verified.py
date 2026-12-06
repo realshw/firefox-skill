@@ -7,6 +7,8 @@ import time
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.keys import Keys
 
+exec(open("snippets/common/wait.py").read())
+
 _JS_ATTACH = r"""
 // One observer per page, re-attached to whichever element is asked for: the site's composer is rebuilt
 // on every message, and a listener left on the old node counts nothing.
@@ -83,13 +85,12 @@ def composer(driver, selector=None, timeout=20):
     picks it: contenteditable by default, "textarea" for DeepSeek.
     """
     sel = selector or "[contenteditable='true']"
-    end = time.time() + timeout
-    while time.time() < end:
-        els = [e for e in driver.find_elements("css selector", sel) if e.is_displayed()]
-        if els:
-            return els[0]
-        time.sleep(0.3)
-    raise RuntimeError("no visible composer matching %s" % sel)
+    el, _ = wait_value(lambda: next((e for e in driver.find_elements("css selector", sel) if e.is_displayed()), None),
+                       timeout=timeout,
+                       tick=0.3)
+    if el is None:
+        raise RuntimeError("no visible composer matching %s" % sel)
+    return el
 
 
 def _norm(s):
@@ -135,12 +136,8 @@ def _paste(driver, text):
 
 def _VERIFIED_SETTLE(el, target, timeout=2.0, tick=0.1):
     """Pasting fires before the editor writes the text: poll instead of reading on the next line."""
-    t0 = time.time()
-    typed = _read(el)
-    while time.time() - t0 < timeout and typed != target:
-        time.sleep(tick)
-        typed = _read(el)
-    return typed
+    typed, _ = wait_value(lambda: _read(el), accept=lambda v: v == target, timeout=timeout, tick=tick)
+    return typed or ""
 
 
 def type_verified(driver, msg, selector=None, chunk=24, delay=(0.06, 0.14), tries=3, paste_over=80):

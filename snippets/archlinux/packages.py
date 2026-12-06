@@ -4,7 +4,7 @@ import re
 
 exec(open("snippets/common/page_sections.py").read())
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 
 def archlinux_search(driver, query, limit=10, timeout=30):

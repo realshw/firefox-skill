@@ -5,7 +5,7 @@ import time
 from urllib.parse import quote
 
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 exec(open("snippets/gmail/attach.py").read())
 exec(open("snippets/gmail/draft.py").read())
 
@@ -52,12 +52,8 @@ def gmail_search(driver, query, timeout=25):
     goto(driver, GMAIL_BASE % _gmail_account(driver) + "#search/" + quote(query))
     shown = "[...document.querySelectorAll('tr.zA')].some(t => t.getBoundingClientRect().height > 0)"
     wait_js(driver, shown, timeout=timeout)
-    for _ in range(3):  # the result set can be swapped in after the first rows appear
-        rows = driver.execute_script(_GMAIL_ROWS_JS)
-        if rows:
-            return rows
-        time.sleep(1)
-    return []
+    # The result set can be swapped in after the first rows appear: read it once it has stopped changing.
+    return wait_js_stable(driver, _GMAIL_ROWS_JS, timeout=3, tick=1.0, block=True) or []
 
 
 def gmail_open(driver, index=None, subject_contains=None, timeout=25):

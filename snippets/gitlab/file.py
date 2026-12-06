@@ -4,7 +4,7 @@ import os
 
 exec(open("snippets/common/goto.py").read())
 exec(open("snippets/common/save_text.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 GITLAB_BOT_TEXT = "not a bot"
 

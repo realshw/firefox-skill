@@ -5,7 +5,7 @@ import time
 
 from selenium.common.exceptions import StaleElementReferenceException
 
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 GMAIL_ATTACH_INPUT = "input[type=file]"
 GMAIL_ATTACH_CHIPS = "div.dL"

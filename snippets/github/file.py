@@ -1,11 +1,10 @@
 """Read a file out of a GitHub repo as plain text, or save it to disk."""
 
 import os
-import time
 
 exec(open("snippets/common/save_text.py").read())
 exec(open("snippets/common/site_tab.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 
 def github_read_in_tab(driver, url, settle=1.2, timeout=30):
@@ -22,7 +21,9 @@ def github_read_in_tab(driver, url, settle=1.2, timeout=30):
     try:
         driver.get(url)
         wait_js(driver, "document.readyState === 'complete'", timeout, tick=0.4)
-        time.sleep(settle)  # the <pre> body mounts a beat after readyState
+        # The <pre> body mounts a beat after readyState; an empty file never gets there and pays `settle`,
+        # which is the same wait the fixed pause was.
+        wait_js(driver, "!!document.body && document.body.innerText.length > 0", settle, tick=0.2)
         text = driver.find_element("tag name", "body").text
         ctype = driver.execute_script("return document.contentType || ''")
         return text, ctype

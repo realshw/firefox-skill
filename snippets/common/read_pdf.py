@@ -2,7 +2,8 @@
 
 import os
 import tempfile
-import time
+
+exec(open("snippets/common/wait.py").read())
 
 PDF_TEXT = os.path.join(tempfile.gettempdir(), 'pdf_text.txt')
 
@@ -36,14 +37,10 @@ def pdf_info(driver, timeout=30):
     Firefox's pdf.js leaves window.PDFViewerApplication on the page, so a PDF in a tab reads as text;
     pagesCount is what says the viewer is ready.
     """
-    deadline = time.time() + timeout
-    while time.time() < deadline:
-        d = driver.execute_script("const a = window.PDFViewerApplication;"
-                                  "return a && a.pagesCount ? {pages: a.pagesCount, url: a.url || ''} : null;")
-        if d:
-            return d
-        time.sleep(0.5)
-    return None
+    js = ("const a = window.PDFViewerApplication;"
+          "return a && a.pagesCount ? {pages: a.pagesCount, url: a.url || ''} : null;")
+    info, _ = wait_value(lambda: driver.execute_script(js), timeout=timeout, tick=0.5)
+    return info
 
 
 def read_pdf(driver, pages=None, out_path=PDF_TEXT, script_timeout=300):

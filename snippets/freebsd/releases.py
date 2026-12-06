@@ -3,7 +3,7 @@
 import re
 
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 FREEBSD_RELEASES_URL = "https://www.freebsd.org/releases/"
 _FREEBSD_TIER = re.compile(r"(Production|Legacy|Upcoming) Release:\s*([\d.]+)")

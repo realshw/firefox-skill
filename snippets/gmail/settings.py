@@ -2,7 +2,7 @@
 
 import time
 
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 exec(open("snippets/common/goto.py").read())
 
 GMAIL_PANELS = [

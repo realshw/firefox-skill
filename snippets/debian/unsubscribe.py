@@ -1,9 +1,7 @@
 """Unsubscribe an address from a lists.debian.org mailing list through the list's web form."""
 
-import time
-
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 DEBIAN_LIST_URL = "https://lists.debian.org/%s/"
 
@@ -27,8 +25,10 @@ def debian_unsubscribe(driver, list_name, address, dry_run=True):
     """
     goto(driver, DEBIAN_LIST_URL % list_name)
     wait_js(driver, "document.querySelector('input[name=user_email]') !== null")
-    time.sleep(1)
-    print("DEBIAN: form = %s" % (driver.execute_script(DEBIAN_FORM_JS)[:160].replace("\n", " ")))
+    # The form is not ready when its fields are: the site's proof-of-work script fills it in afterwards, so read
+    # it once it has stopped changing rather than a second after it appeared.
+    form = wait_js_stable(driver, DEBIAN_FORM_JS, timeout=10, tick=0.5, block=True)
+    print("DEBIAN: form = %s" % (form or "")[:160].replace("\n", " "))
     field = driver.find_element("css selector", "input[name=user_email]")
     field.clear()
     field.send_keys(address)
@@ -42,7 +42,8 @@ def debian_unsubscribe(driver, list_name, address, dry_run=True):
     wait_js(driver,
             "document.body.innerText.length>0 && !document.querySelector('form[action*=\"subscribe.pl\"]')",
             timeout=30)
-    time.sleep(1)
-    answer = driver.execute_script("return document.body.innerText.trim()")
+    # The answer is the whole body now: take it once it has stopped changing, which is the form's own deadline
+    # and a second of pause in one call.
+    answer = wait_js_stable(driver, "return document.body.innerText.trim()", timeout=10, tick=0.5, block=True)
     print("DEBIAN: %s | %s" % (driver.current_url, answer.splitlines()[0] if answer else ""))
     return answer

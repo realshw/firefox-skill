@@ -4,7 +4,7 @@ import time
 from urllib.parse import quote_plus
 
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_stable.py").read())
+exec(open("snippets/common/wait.py").read())
 
 BING_BASE = "https://cn.bing.com/search?q="
 BING_EDITIONS = {"cn": 0, "int": 1}

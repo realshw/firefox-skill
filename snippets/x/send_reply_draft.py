@@ -1,6 +1,6 @@
 """Send whatever sits in x.com's inline reply composer."""
 
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 exec(open("snippets/x/reply_tweet.py").read())
 
 

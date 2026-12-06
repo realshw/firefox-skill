@@ -4,7 +4,7 @@ from urllib.parse import quote
 
 exec(open("snippets/common/page_sections.py").read())
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 
 def archwiki_open_page(driver, title, timeout=30):

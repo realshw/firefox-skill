@@ -4,7 +4,7 @@ import os
 import tempfile
 
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 
 def github_open_repo(driver, slug, timeout=45):

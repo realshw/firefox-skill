@@ -2,7 +2,7 @@
 
 import json
 
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 BILIBILI_PLAYING_JS = "!document.querySelector('video').paused"
 # currentTime, not paused alone: a player told to play but never started still reports paused=false, so only

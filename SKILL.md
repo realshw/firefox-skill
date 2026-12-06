@@ -38,8 +38,9 @@ description: >-
 
 ### Waiting
 
-- Wait on a condition, never on a duration: [`wait_js()`](snippets/common/wait_js.py).
-- Value that must settle: [`wait_js_stable()` / `wait_text_stable()`](snippets/common/wait_stable.py).
+- One loop, [`wait_value()`](snippets/common/wait.py): poll a read until the value is truthy, has settled, or passes `accept`.
+- Wait on a condition, never on a duration: [`wait_js()`](snippets/common/wait.py).
+- Value that must settle: [`wait_js_stable()` / `wait_text_stable()`](snippets/common/wait.py).
 - Between calls a pause may be a duration; a page's readiness may not.
 
 ### Handling the driver

@@ -1,7 +1,7 @@
 """Read the Arch Linux news list and open a single news item."""
 
 exec(open("snippets/common/goto.py").read())
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 
 def archlinux_read_news(driver, limit=8, timeout=30):

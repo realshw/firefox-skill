@@ -1,17 +1,14 @@
 """Read the status id of the tweet at an index of an x.com page."""
 
-import time
+exec(open("snippets/common/wait.py").read())
 
 
 def _wait_articles(driver, index, timeout=15):
     """True once article `index` has mounted; the status page renders its articles a beat after the load."""
-    end = time.time() + timeout
-    while time.time() < end:
-        n = driver.execute_script("return document.querySelectorAll('article[data-testid=\"tweet\"]').length")
-        if n and n > index:
-            return True
-        time.sleep(0.5)
-    return False
+    return wait_js(driver,
+                   "document.querySelectorAll('article[data-testid=\"tweet\"]').length > %d" % index,
+                   timeout,
+                   tick=0.5)
 
 
 def x_read_tweet_id(driver, index=0):

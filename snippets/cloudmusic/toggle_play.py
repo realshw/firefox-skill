@@ -2,7 +2,7 @@
 
 import time
 
-exec(open("snippets/common/wait_js.py").read())
+exec(open("snippets/common/wait.py").read())
 
 
 def _cloudmusic_find_toggle_icon(driver):
