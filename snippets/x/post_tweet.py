@@ -47,7 +47,7 @@ def x_post_tweet(driver, text, dry_run=False):
 
     Two composers share the testids: scope everything to [role="dialog"] or an unscoped querySelector types
     into the inline box while you watch the modal's button. Post state lives in aria-disabled (never the
-    `disabled` property) and X counts CJK as 2 chars. The composer emptying is the signal, not the click.
+    `disabled` property) and X weights some characters as two. The composer emptying is the signal, not the click.
     """
     if not driver.find_elements("css selector", X_DIALOG_BOX):
         driver.find_element("css selector", X_NEW_TWEET).click()

@@ -59,7 +59,7 @@ def _cloudmusic_scroll_to(driver, top):
 def cloudmusic_read_songlist(driver):
     """Print every song row of the open list (▶ marks the one playing), then restore the scroll position.
 
-    The list is virtualized (~20 rows mounted, the page itself does not scroll) — yank
+    The list is virtualized (only a window of rows is mounted, the page itself does not scroll) — yank
     [class*=AppScrollContainer] to the top and step down 0.75*clientHeight collecting div.tr rows. The
     playing row hides its number but div.td-num div.play.playing marks it; the '#' header is skipped.
     Virtualized means the DOM is ready when the number under the first mounted row changes, not after a sleep.

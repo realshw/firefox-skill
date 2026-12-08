@@ -115,8 +115,8 @@ def _googlevoice_compose_to(driver, number):
         account = int(re.search(r"/u/(\d+)/", driver.current_url).group(1))
         driver.get(GOOGLEVOICE_MESSAGES_URL % account)
     if not driver.find_elements(By.CSS_SELECTOR, GOOGLEVOICE_RECIPIENT_INPUT):
-        # The compose key is a mat-ripple DIV with role=button and an aria-label;
-        # there is no <button> carrying the text any more.
+        # The compose key is a mat-ripple DIV with role=button and an aria-label,
+        # not a <button> carrying the text.
         WebDriverWait(driver,
                       20).until(lambda d: d.find_elements(By.CSS_SELECTOR, GOOGLEVOICE_COMPOSE_BUTTON))[0].click()
     box = WebDriverWait(driver, 20).until(lambda d: d.find_element(By.CSS_SELECTOR, GOOGLEVOICE_RECIPIENT_INPUT))

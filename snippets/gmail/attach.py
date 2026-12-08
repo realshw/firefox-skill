@@ -20,7 +20,7 @@ def gmail_attach(driver, files, timeout=90):
     one is the compose on top, the earlier ones belong to composes that already closed. That input is
     rebuilt after every upload, so it is looked up again file by file - one kept from the first pass goes
     stale on the second. Every name is waited on before the return, because the send key silently does
-    nothing while an upload runs and an empty "sent" message is the result. Chips read "name (12K)", so
+    nothing while an upload runs and an empty "sent" message is the result. Chips read "name (size)", so
     the check is a prefix, not equality.
     """
     if not files:

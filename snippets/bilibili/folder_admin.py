@@ -26,7 +26,7 @@ def bilibili_create_folder(driver, title, intro='', privacy=1):
     """The settled or created folder, None when the add fails; prints CREATED with the settled attr.
 
     attr bit 0 is the only reliable privacy flag — never compare the whole number, because add returns an
-    unsettled 6/7 and the settled one is read back from list-all.
+    unsettled value and the settled one is read back from list-all.
     """
     j = bilibili_post_api(driver, '/x/v3/fav/folder/add', {
         'title': title,

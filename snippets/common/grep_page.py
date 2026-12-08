@@ -11,8 +11,8 @@ def grep_page(driver, pattern, min_len=0, width=160, flags=re.I):
 
     The line-level read for a question the page answers in a sentence or two — "said … Interim CEO", an
     earnings figure, a dateline. Skips lines shorter than `min_len`, which is how nav labels, "SHARE" and
-    section headings stay out of the way when only prose is wanted (60 is a good prose floor). Lines are
-    printed as they are found, so the caller need not print them again to read the answer.
+    section headings stay out of the way when only prose is wanted. Lines are printed as they are found, so
+    the caller need not print them again to read the answer.
     """
     body = driver.find_element(By.TAG_NAME, "body").text
     hits = []

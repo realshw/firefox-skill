@@ -10,7 +10,7 @@ NVIDIA_NEWSROOM = "https://nvidianews.nvidia.com/news"
 _NVIDIA_COUNT_JS = "document.querySelectorAll('.index-item').length"
 
 # Each card is article.index-item: .index-item-text-info-date holds the date, h3 a the title, and the
-# .index-item-text-description the summary — the card holds no <p>. 10 cards per index page.
+# .index-item-text-description the summary — the card holds no <p>.
 NVIDIA_INDEX_JS = r"""
 const clean = s => (s || '').replace(/\s+/g, ' ').trim();
 const out = [];
@@ -29,9 +29,9 @@ return out;
 def nvidia_list_releases(driver, pages=1, timeout=20):
     """The newsroom index as [{date, title, summary, url}], pages 1..pages, newest first.
 
-    Paging is ?page=N on /news and each page holds 10 cards, so the walk stops as soon as a page's first
-    url repeats the previous page's — the newsroom answers a page past its end with the last page again.
-    The date is the card's own "November 17, 2026" string, not a "days ago" relative.
+    Paging is ?page=N on /news, so the walk stops as soon as a page's first url repeats the previous page's —
+    the newsroom answers a page past its end with the last page again. The date is the card's own absolute
+    string, not a "days ago" relative.
     """
     rows, seen = [], set()
     for page in range(1, pages + 1):

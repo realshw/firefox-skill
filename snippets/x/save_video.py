@@ -11,7 +11,7 @@ exec(open("snippets/common/site_tab.py").read())
 exec(open("snippets/x/tweet_id.py").read())
 exec(open("snippets/common/wait.py").read())
 
-X_CHUNK = 4 * 1024 * 1024  # per-fetch slice; base64 of this is ~5.5 MB on the wire
+X_CHUNK = 4 * 1024 * 1024  # per-fetch slice; base64 expands it by 4/3 on the wire
 X_SYNDICATION_URL = "https://cdn.syndication.twimg.com/tweet-result?id=%s&token=%s"
 
 X_FETCH_RANGE_JS = r"""
@@ -32,8 +32,8 @@ fetch(url, {headers: {'Range': 'bytes=' + start + '-' + end}}).then(r => r.blob(
 """
 
 X_FETCH_TEXT_JS = r"""
-// The syndication endpoint answers JSON as text; 20 s is enough for it and short enough that a blocked
-// request does not hold the block open.
+// The syndication endpoint answers JSON as text; the timeout is short enough that a blocked request
+// does not hold the block open.
 const url = arguments[0], done = arguments[arguments.length - 1];
 let finished = false;
 const fin = o => { if (!finished) { finished = true; done(o); } };
@@ -119,11 +119,10 @@ def _x_fetch_range(driver, url, start, end):
 def _x_download_chunked(driver, url, path, chunk=X_CHUNK, verbose=True):
     """Chunked Range download through the page fetch; returns bytes written or None.
 
-    The total size *cannot* be read from Content-Range: it is not a CORS-safelisted response
-    header, so r.headers.get('content-range') is null cross-origin and a "stop at total" loop
-    silently keeps only the first 4 MB slice (a 1072x1080 GIF came back as exactly 4194304 bytes).
-    So probe by short read instead: a slice shorter than asked for is the last one, an empty slice
-    is past EOF, and a 200 means Range was ignored and that one slice is the whole file.
+    The total size *cannot* be read from Content-Range: it is not a CORS-safelisted response header, so
+    r.headers.get('content-range') is null cross-origin and a "stop at total" loop silently keeps only the
+    first slice. So probe by short read instead: a slice shorter than asked for is the last one, an empty
+    slice is past EOF, and a 200 means Range was ignored and that one slice is the whole file.
     """
     parts, got, guard = [], 0, 0
     while True:
@@ -140,7 +139,7 @@ def _x_download_chunked(driver, url, path, chunk=X_CHUNK, verbose=True):
         if status == 200 or len(part) < chunk:
             break
         guard += 1
-        if guard > 256:  # ~1 GB sanity stop, never a real X video
+        if guard > 256:  # sanity stop, never a real X video
             print("CHUNK_LIMIT_REACHED at %d KB" % (got // 1024))
             break
         if verbose:
@@ -199,10 +198,10 @@ def x_save_video(driver, index=0, out_dir=None, max_height=720, dry_run=False, v
     """Save the video attached to article `index` (current page must be x.com) to out_dir (default:
     the system temp dir). Returns path(s).
 
-    The bytes come back in ~4 MB Range slices; the m3u8 fallback is partial (video track only)."""
-    # Marionette kills execute_async_script at the *driver's* script timeout (20-30 s by default) long
-    # before our in-page 120 s guard fires — a slow 4 MB slice then surfaces as a TimeoutException that
-    # looks like a hang. Raise it once, here, rather than per call.
+    The bytes come back in Range slices; the m3u8 fallback is partial (video track only)."""
+    # Marionette kills execute_async_script at the *driver's* script timeout, long before the in-page
+    # guard fires — a slow slice then surfaces as a TimeoutException that looks like a hang. Raise it once,
+    # here, rather than per call.
     try:
         driver.set_script_timeout(180)
     except Exception:

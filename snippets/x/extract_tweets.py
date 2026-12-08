@@ -55,7 +55,7 @@ return out;
 
 
 def x_read_tweets(driver, limit=100):
-    """Every tweet currently mounted on the page (no scrolling) as dicts:
+    """Every tweet mounted on the page at call time (no scrolling) as dicts:
 
     {"id": "1234567890123456789", "handle": "example", "name": "Example User",
      "url": "/example/status/1234567890123456789", "datetime": "2026-01-01T00:00:00.000Z",

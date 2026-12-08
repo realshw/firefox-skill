@@ -7,8 +7,7 @@ exec(open("snippets/common/wait.py").read())
 def archlinux_read_news(driver, limit=8, timeout=30):
     """Print and return [{date, title, author, url}] for the newest news entries.
 
-    /news is a plain table (Published / Title / Author) linking to /news/<slug>/, where manual-intervention
-    notices land and fail silently on upgrade.
+    /news is a plain table linking to /news/<slug>/.
     """
     goto(driver, "https://archlinux.org/news/")
     wait_js(driver, '!!document.querySelector(\'a[href^="/news/"]\')', timeout)

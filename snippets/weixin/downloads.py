@@ -22,12 +22,11 @@ def _weixin_open(driver, url, timeout=25):
 
 
 def weixin_open_linux_page(driver):
-    """Load linux.weixin.qq.com and return the version the page advertises (e.g. "4.1.13").
+    """Load linux.weixin.qq.com and return the version the page advertises.
 
-    That string is the release series, not the build: the packages behind it carry a fourth field
-    (4.1.13.29 in the deb's control), and the page never shows it. The page mounts before its links do, so
-    the wait is on a[href*=WeChatLinux], not on body text — the version node lands first and would let a
-    caller read a page that has no package urls yet.
+    That string is the release series, not the build: the packages behind it carry a fourth field, and the
+    page never shows it. The page mounts before its links do, so the wait is on a[href*=WeChatLinux], not on
+    body text — the version node lands first and would let a caller read a page that has no package urls yet.
     """
     _weixin_open(driver, WEIXIN_LINUX_URL)
     if "wait_js" in globals():
@@ -40,9 +39,9 @@ def weixin_download_packages(driver):
 
     Architecture comes from the file name (x86_64 / arm64 / LoongArch), never from the section heading —
     the headings are localized ("X86 版" vs "X86") and their leaves are icon nodes. Format is the
-    extension: deb, rpm, AppImage. LoongArch ships a .deb only, so no LoongArch rpm/AppImage row exists.
-    The urls are versionless — the CDN path overwrites one file per arch+format, so an older build can only
-    come from a third-party archive, not from this page.
+    extension: deb, rpm, AppImage; not every arch ships every format. The urls are versionless — the CDN
+    path overwrites one file per arch+format, so an older build can only come from a third-party archive,
+    not from this page.
     """
     rows = driver.execute_script("""
     return [...document.querySelectorAll('a[href*="WeChatLinux"]')].map(a => a.href);
@@ -59,11 +58,10 @@ def weixin_download_packages(driver):
 def weixin_release_notes(driver, version):
     """Read the official release-notes page for `version` as {version, date, notes}, or None when 404.
 
-    The url drops the dots ("4.1.13" -> /updates/linux/4113), which is the only way in: the platform log at
-    /updates?platform=linux lists each version as a link-less div, so the href has to be built here. Only the
-    versions that log shows have a page — the Linux list stops at 4.1.0, 4.1.1 and 4.1.13 — and every other
-    build number answers 404 with a redirect to the weixin.qq.com homepage, whose own news list also says
-    "全新发布". So the None test is the url plus the version in the heading, never that phrase alone.
+    The url drops the dots (<version> -> /updates/linux/<digits>), which is the only way in: the platform log
+    at /updates?platform=linux lists each version as a link-less div, so the href has to be built here. A
+    version without a page answers 404 with a redirect to the weixin.qq.com homepage, whose own news list
+    also says "全新发布". So the None test is the url plus the version in the heading, never that phrase alone.
     """
     digits = version.replace(".", "")
     url = WEIXIN_LINUX_NOTES_URL % digits

@@ -53,7 +53,7 @@ def wait_js(driver, expr, timeout=25, tick=0.5):
     """True as soon as the JS expression evaluates truthy, False once timeout seconds pass.
 
     The expression form of wait_value. Blocks that end in `return` go through as_expr() first. Pass a
-    timeout when the site is slower than 25 s.
+    timeout when the site is slower than the default.
     """
     _, settled = wait_value(lambda: _run(driver, expr, False), timeout=timeout, tick=tick)
     return settled

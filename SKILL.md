@@ -28,13 +28,13 @@ description: >-
 
 - `scripts/exec.py` reads one block on stdin and types it into tmux window `cowork:firefox`.
 - `driver` survives in the REPL from block to block.
-- `COWORK_TARGET` names the window; `COWORK_TIMEOUT` caps a block in seconds (600 by default).
+- `COWORK_TARGET` and `COWORK_TIMEOUT` override the tmux window and the block timeout.
 - Each block runs at the skill root, so `exec(open("snippets/<site>/<file>.py").read())` finds its file.
 - Every snippet and block shares one namespace.
 - Nothing in `snippets/<site>/` fits? Send a block of your own to the same REPL.
 - Read the block's printed summary instead of re-reading the page.
 - One block at a time: a block sent while one runs is refused, not queued.
-- tmux refuses a block over ~16 KiB; split it.
+- tmux refuses an oversized block; split it.
 
 ### Waiting
 
@@ -81,7 +81,7 @@ description: >-
 ## Conventions
 
 - Snippet edits take effect on the next block that loads it; nothing needs reloading.
-- Format Python with `yapf -i`, pinned to 120 columns (`.style.yapf`).
+- Format Python with `yapf -i` (`.style.yapf`).
 - Format Markdown with `prettier --write .` (`.prettierrc`).
 
 ## Examples

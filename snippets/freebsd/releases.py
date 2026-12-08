@@ -22,7 +22,7 @@ def freebsd_open_releases(driver, timeout=30):
 def freebsd_list_releases(driver):
     """{production: [...], legacy: [...], upcoming: [...], dated: [(version, date)]}
 
-    The page states its own tiers ("Production Release: 15.1", …) then lists every release with a date —
+    The page states its own tiers ("Production Release: <v>", …) then lists every release with a date —
     parse those two shapes, not the markup.
     """
     t = driver.execute_script("return document.body.innerText")
@@ -38,9 +38,10 @@ def freebsd_list_releases(driver):
 
 
 def freebsd_read_latest_release(driver):
-    """The current production version, as a string ('15.1').
+    """The current production version, as a string.
 
-    This is what the folder's urls need: /releases/15.1R/relnotes/ works, /releases/15.1.0/relnotes/ is a 404.
+    This is what the folder's urls need: the release url takes the version with an R suffix, not a three-part
+    version.
     """
     t = freebsd_open_releases(driver)
     return re.search(r"Production Release:\s*([\d.]+)", t).group(1)

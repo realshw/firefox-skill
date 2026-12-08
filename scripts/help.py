@@ -112,7 +112,7 @@ def list_sites(directory):
     """One row per subdirectory: its name, how many snippets it holds, and the heading it carries.
 
     Both leading columns are padded to their widest row, counts right-aligned, so every heading starts in the
-    same column whether its site holds 1 snippet or 16.
+    same column.
     """
     sites = sorted(d for d in directory.iterdir() if d.is_dir() and not d.name.startswith("."))
     rows = [(site, len(snippets_in(site))) for site in sites]

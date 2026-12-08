@@ -61,7 +61,7 @@ def archlinux_read_info(driver, url_or_name, repo='extra', arch='x86_64', timeou
 def archlinux_read_depends(driver, url_or_name, repo='extra', arch='x86_64', limit=60):
     """Print the package's dependencies.
 
-    They sit under an h3 "Dependencies (58)" — section(driver, 'Dependencies') matches it by prefix.
+    They sit under an h3 beginning "Dependencies" — section(driver, 'Dependencies') matches it by prefix.
     """
     d = archlinux_read_info(driver, url_or_name, repo, arch, quiet=True)
     print("DEPS for", d.get('name', url_or_name), d.get('version', ''))

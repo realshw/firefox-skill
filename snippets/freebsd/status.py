@@ -16,7 +16,7 @@ _FREEBSD_QUARTERS = None  # cached: freebsd_open_status(driver) would otherwise 
 def freebsd_list_quarters(driver, force=False):
     """Published report slugs, newest first. Drives the tab to /status/ (cached after the first call).
 
-    Traps: the links are relative slugs shaped report-2026-04-2026-06/ (start + end month), and the newest
+    Traps: the links are relative slugs shaped report-YYYY-MM-YYYY-MM/ (start + end month), and the newest
     quarter is often announced but unpublished.
     """
     global _FREEBSD_QUARTERS

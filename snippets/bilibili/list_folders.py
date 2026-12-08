@@ -13,7 +13,7 @@ BILIBILI_OUT_PATH = os.path.join(tempfile.gettempdir(), 'bili_folders.json')
 def bilibili_list_folders(driver):
     """One printed line per folder, the same rows written to <tempdir>/bili_folders.json; returns the rows.
 
-    attr bit 0 is the only reliable privacy flag: 默认收藏夹 has attr=1, the rest 3/22/23.
+    attr bit 0 is the only reliable privacy flag: 默认收藏夹 has attr=1, the others carry it clear.
     """
     summary = [{
         'id': f['id'],

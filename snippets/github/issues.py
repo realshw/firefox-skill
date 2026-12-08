@@ -66,7 +66,7 @@ if (!items.length) {
 // .markdown-body inside it — innerText of the box carries that header into the body text.
 const box = document.querySelector('[data-testid="issue-body"]');
 const md = box && box.querySelector('.markdown-body');
-// The classic h1 keeps "- #5918" on a second line; the React title does not.
+// The classic h1 keeps the issue number on a second line; the React title does not.
 const rawTitle = txt('[data-testid="issue-title"]') || txt('h1[class*="PageHeader-Title"]');
 const stateLabel = document.querySelector('span[class*="StateLabel"]');
 return {title: rawTitle.split('\\n')[0].trim(),

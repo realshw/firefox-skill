@@ -70,8 +70,8 @@ def x_save_media(driver, index=0, out_dir=None, want_orig=True, dry_run=False):
     Downloads ride the browser: pbs.twimg.com answers CORS, so a fetch() inside the page reads the bytes and
     returns base64 — never shell out to curl/requests, the machine only reaches the net through the browser.
     ?name=orig 404s on some media, so it falls back large -> as-is (_x_find_best_bytes), and the fetch must
-    start the FileReader or execute_async_script hangs into a 20 s TimeoutException. Video posts yield
-    only their poster here; save_video.py fetches the mp4."""
+    start the FileReader or execute_async_script hangs into a TimeoutException. Video posts yield only their
+    poster here; save_video.py fetches the mp4."""
     out_dir = out_dir or os.path.join(tempfile.gettempdir(), "x_media")
     items = x_list_media(driver, index)
     if not items:

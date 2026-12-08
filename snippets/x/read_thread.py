@@ -7,7 +7,7 @@ def x_read_thread(driver):
     """Print the focal tweet and then every reply, in order, with its stats.
 
     The focal tweet is the *first* article, everything after it is a reply. Replies lazy-load, so a long
-    chain needs a bigger max_scrolls than the 6 here.
+    chain needs a bigger max_scrolls than the default here.
     """
     rows = x_collect_tweets(driver, n=200, max_scrolls=6)
     if not rows:

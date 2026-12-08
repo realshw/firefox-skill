@@ -72,7 +72,8 @@ def bilibili_post_api(driver, path, params):
 def bilibili_read_fav_folders(driver):
     """The account's own folders, in list-all's shape (id, title, media_count, attr).
 
-    GET /x/v3/fav/folder/created/list-all?up_mid=<uid> — 默认收藏夹 has attr=1, the rest 3/22/23.
+    GET /x/v3/fav/folder/created/list-all?up_mid=<uid> — 默认收藏夹 has attr=1; the others carry the
+    privacy bit clear.
     """
     data = bilibili_get_api(driver, '/x/v3/fav/folder/created/list-all',
                             up_mid=bilibili_get_uid(driver)).get('data') or {}
@@ -81,19 +82,19 @@ def bilibili_read_fav_folders(driver):
 
 def bilibili_read_folder_ids(driver, media_id):
     """One folder's entries as [{id, type}] from /x/v3/fav/resource/ids — no paging, cheap enough to re-pull
-    the whole account for a verify. Two traps: a PGC type-24 entry is never in this list (影视·剧集 answers
-    media_count 10 and 9 ids), and it shows an entry resource/list hides — a favourite whose video is gone
-    (view answers 62012) still counts in media_count yet is on no page of the list, so a folder can read 20
-    there and 19 here with nothing lost. Its real use is a 412: risk control blocks resource/list alone
-    after a full-account dump, while list-all, view and ids keep answering 200, so a verify need not wait."""
+    the whole account for a verify. Two traps: a PGC type-24 entry is never in this list, and the endpoint
+    shows an entry resource/list hides — a favourite whose video is gone still counts in media_count yet is
+    on no page of the list, so the two counts can differ with nothing lost. Its real use is a 412: risk
+    control blocks resource/list alone after a full-account dump, while list-all, view and ids keep answering
+    200, so a verify need not wait."""
     return bilibili_get_api(driver, '/x/v3/fav/resource/ids', media_id=media_id).get('data') or []
 
 
 def bilibili_read_folder_medias(driver, media_id, sleep=BILIBILI_PAGE_SLEEP, order='mtime'):
-    """Every media entry of one folder, page by page — has_more is the stop condition, ps is 20.
+    """Every media entry of one folder, page by page — has_more is the stop condition, ps the page size.
 
-    GET /x/v3/fav/resource/list?media_id=&pn=&ps=20, where ps is capped at 20: page until has_more, never
-    until a short page. Media type 2 = video, 24 = PGC 番剧/film; a move or delete needs the real type.
+    GET /x/v3/fav/resource/list?media_id=&pn=&ps=<page size>: page until has_more, never until a short
+    page. Media type 2 = video, 24 = PGC 番剧/film; a move or delete needs the real type.
     """
     out, pn = [], 1
     while True:

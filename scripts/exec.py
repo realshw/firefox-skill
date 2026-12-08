@@ -10,8 +10,8 @@ send-keys as one base64 line (send-keys mangles literal newlines). Raised except
 and exit 1, and sys.last_exc keeps the exception for a later block to inspect. Blocks run in the REPL's cwd,
 the skill root, so the `exec(open("snippets/..."))` lines a snippet starts with find their files.
 
-COWORK_TARGET and COWORK_TIMEOUT name the tmux window and the wait; a block is refused while the pane is
-not at its ">>>" prompt.
+COWORK_TARGET and COWORK_TIMEOUT override the tmux window and the wait; a block is refused while the pane
+is not at its ">>>" prompt.
 """
 
 import base64
@@ -111,10 +111,10 @@ def main():
             if "can't find" in reason or "no server" in reason:
                 return fail(f"{TARGET} is gone - ask the user to start it again, then retry.")
 
-            # tmux 3.8 refuses a command string over ~16 KiB and types nothing at all: say so, and how
+            # tmux refuses a command string over its size limit and types nothing at all: say so, and how
             # big the block was, instead of blaming a dead pane. base64 inflates a block by 4/3 first.
             return fail(f"tmux refused the block ({reason}); its command was {len(command)} chars - "
-                        f"over the ~16 KiB ceiling, so split the block into two runs")
+                        f"over tmux's command-size ceiling, so split the block into two runs")
 
         try:
             conn, _ = server.accept()

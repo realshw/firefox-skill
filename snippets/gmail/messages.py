@@ -43,11 +43,9 @@ def gmail_search(driver, query, timeout=25):
     """Rows of a Gmail search as {index, sender, subject, snippet}, index counting every tr.zA on the page.
 
     Gmail keeps the list it navigated away from in the DOM at zero height, so a bare `tr.zA` query answers
-    with the inbox while the search result is one row among nineteen: rows are filtered by their rect here,
-    and the index stays a position in driver.find_elements("tr.zA") for gmail_open(). Confirmed on
-    "newer_than:2h subject:CONFIRM": 20 rows in the DOM, 1 of them displayed. The search runs in the
-    account of the tab the session is on: a hardcoded /u/0/ once answered a two-account check with the
-    sender's own copy of the mail, which reads exactly like a delivery.
+    with the inbox while the search result is one row among many: rows are filtered by their rect here, and
+    the index stays a position in driver.find_elements("tr.zA") for gmail_open(). The search runs in the
+    account of the tab the session is on, so a hardcoded /u/0/ can read the wrong account's copy of a mail.
     """
     goto(driver, GMAIL_BASE % _gmail_account(driver) + "#search/" + quote(query))
     shown = "[...document.querySelectorAll('tr.zA')].some(t => t.getBoundingClientRect().height > 0)"

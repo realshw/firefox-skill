@@ -9,9 +9,9 @@ exec(open("snippets/common/wait.py").read())
 def grokipedia_goto_page(driver, title, timeout=60):
     """Navigate to a Grokipedia entry and wait for the rendered text to settle.
 
-    Spaces map to underscores ("Elon Musk" -> /page/Elon_Musk) and the wait is wait_stable() on that text;
-    returns its length. Entries run to tens of KB — use the shared sections_find(driver); company pages open
-    with a key-value summary block.
+    Spaces map to underscores ("Elon Musk" -> /page/Elon_Musk) and the wait is wait_text_stable() on that
+    text; returns its length. Use the shared sections_find(driver); company pages open with a key-value
+    summary block.
     """
     url = "https://grokipedia.com/page/" + quote(title.strip().replace(" ", "_"), safe="_-()")
     goto(driver, url)

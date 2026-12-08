@@ -19,8 +19,8 @@ def debian_unsubscribe(driver, list_name, address, dry_run=True):
 
     Debian takes the request as a *request* only: it mails a "CONFIRM <token>" message to `address`, and the
     subscription stands until that message is answered with the token in the subject — see
-    https://www.debian.org/MailingLists/#subunsub. The site sits behind a proof-of-work cookie
-    (pow_challenge/pow_nonce), so the form must be posted from this browser, not with a bare request.
+    https://www.debian.org/MailingLists/#subunsub. The site sits behind a proof-of-work cookie, so the form
+    must be posted from this browser, not with a bare request.
     dry_run fills the address in and leaves the button alone.
     """
     goto(driver, DEBIAN_LIST_URL % list_name)

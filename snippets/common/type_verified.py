@@ -145,8 +145,8 @@ def type_verified(driver, msg, selector=None, chunk=24, delay=(0.06, 0.14), trie
 
     Verified against the page, not against send_keys: an observer counts beforeinput/input/compositionend,
     a short chunk is retyped from the missing tail only, and the read-back is the proof. Long text is pasted
-    first — async, so confirm activeElement and poll the read-back — with chunked keys as the fallback. Grok's
-    composer drops fast keystrokes, so chunk=1, delay=(0.08, 0.08) types there one character at a time.
+    first — async, so confirm activeElement and poll the read-back — with chunked keys as the fallback. A
+    composer that drops fast keystrokes needs chunk=1 and a steady delay to type one character at a time.
     """
     el = composer(driver, selector)
     base = driver.execute_script(_JS_ATTACH, el)

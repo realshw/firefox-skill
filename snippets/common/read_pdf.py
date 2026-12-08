@@ -48,7 +48,7 @@ def read_pdf(driver, pages=None, out_path=PDF_TEXT, script_timeout=300):
 
     execute_async_script because getTextContent returns a Promise, and items are joined on hasEOL — join them
     on spaces alone and whole paragraphs run together. Empty text means a scan, not a bug. Raises the script
-    timeout itself, so a 20 s ceiling does not cut a long PDF off.
+    timeout itself, so the default ceiling does not cut a long PDF off.
     """
     info = pdf_info(driver)
     if not info:
