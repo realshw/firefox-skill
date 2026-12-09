@@ -86,10 +86,9 @@ description: >-
 
 ## Examples
 
-Check what is already there, one path at a time:
+Check what Bing already offers, one path at a time:
 
 ```bash
-scripts/help.py snippets
 scripts/help.py snippets/bing
 scripts/help.py snippets/bing/search.py
 ```
