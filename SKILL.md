@@ -94,7 +94,7 @@ scripts/help.py snippets/bing
 scripts/help.py snippets/bing/search.py
 ```
 
-Exec a block, then read the print it leaves:
+Run a Bing search, then read the print it leaves:
 
 ```bash
 scripts/exec.py <<'PY'

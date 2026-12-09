@@ -81,7 +81,9 @@ def bing_goto_search(driver, query, edition="cn", page=1, timeout=20):
     """
     if edition not in BING_EDITIONS:
         raise ValueError("edition is 'cn' or 'int', not %r" % (edition, ))
-    goto(driver, _bing_build_url(query, edition, page))
+    # #b_results, not body text: the DOM is there before layout, so a cold load can leave innerText empty
+    # while the results are already readable.
+    goto(driver, _bing_build_url(query, edition, page), timeout=timeout, ready="!!document.querySelector('#b_results')")
     # Cards mount in batches and later pages hold fewer of them, so trust the count only once it stops moving.
     wait_js_stable(driver, _BING_COUNT_JS, timeout, tick=0.5, stable_ticks=2)
     served = driver.execute_script("return %s;" % _BING_EDITION_JS)
