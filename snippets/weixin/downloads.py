@@ -37,11 +37,10 @@ def weixin_open_linux_page(driver):
 def weixin_download_packages(driver):
     """The official package links on the page as [{arch, format, url}], one per file.
 
-    Architecture comes from the file name (x86_64 / arm64 / LoongArch), never from the section heading —
-    the headings are localized ("X86 版" vs "X86") and their leaves are icon nodes. Format is the
-    extension: deb, rpm, AppImage; not every arch ships every format. The urls are versionless — the CDN
-    path overwrites one file per arch+format, so an older build can only come from a third-party archive,
-    not from this page.
+    Architecture comes from the file name, never from the section heading — the headings are localized and
+    their leaves are icon nodes. Format is the extension, and not every arch ships every format. The urls are
+    versionless — the CDN path overwrites one file per arch+format, so an older build can only come from a
+    third-party archive, not from this page.
     """
     rows = driver.execute_script("""
     return [...document.querySelectorAll('a[href*="WeChatLinux"]')].map(a => a.href);

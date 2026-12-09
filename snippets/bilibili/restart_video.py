@@ -11,7 +11,7 @@ BILIBILI_MOVING_JS = "!document.querySelector('video').paused && document.queryS
 
 
 def bilibili_restart_video(driver):
-    """Seek to 00:00 and wait for the clock to pass 1 s; prints RESTARTED or FAILED.
+    """Seek to 00:00 and wait for the clock to move; prints RESTARTED or FAILED.
 
     Bilibili resumes from account history, so force it to 00:00 — but after a seek the stream re-buffers and
     paused is already false while currentTime sits at 0: wait for the playing state, never read it once.

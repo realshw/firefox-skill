@@ -82,8 +82,8 @@ def gmail_reply(driver, body="", dry_run=True, files=None, timeout=20):
     """Compose a reply to the open conversation; sends it unless dry_run, which discards the draft.
 
     The reply goes to the From address of the message, so open a message whose sender is the address that
-    must receive it (a SmartList confirmation, for one, is from the -request address). This account's split
-    button is set to "Send and archive": the send also archives the thread, and the call says so. `files`
+    must receive it (a SmartList confirmation, for one, is from the -request address). The split button may
+    read "Send and archive": the send also archives the thread, and the call says so. `files`
     are local paths uploaded first; the send key does nothing while an upload is still running.
     """
     reply = """const el = [...document.querySelectorAll('span.ams.bkH')]

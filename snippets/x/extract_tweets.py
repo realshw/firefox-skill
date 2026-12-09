@@ -65,7 +65,7 @@ def x_read_tweets(driver, limit=100):
                "bookmarks": 0, "views": 0}}
 
     `url` is site-relative (prefix https://x.com). `stats` holds the exact aria-label numbers, not
-    the rounded "1.4K" on screen; 0 means the field was missing, which on X means "none yet".
+    the rounded value on screen; 0 means the field was missing, which on X means "none yet".
 
     Engagement comes from the stats group's aria-label — the number group must start with a digit, or a
     liked row's ", Reposted" poisons the count. Quoted tweets carry a second tweetText inside the article:

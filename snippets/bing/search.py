@@ -82,7 +82,7 @@ def bing_goto_search(driver, query, edition="cn", page=1, timeout=20):
     if edition not in BING_EDITIONS:
         raise ValueError("edition is 'cn' or 'int', not %r" % (edition, ))
     goto(driver, _bing_build_url(query, edition, page))
-    # Cards mount in batches and page 2 holds fewer of them, so trust the count only once it stops moving.
+    # Cards mount in batches and later pages hold fewer of them, so trust the count only once it stops moving.
     wait_js_stable(driver, _BING_COUNT_JS, timeout, tick=0.5, stable_ticks=2)
     served = driver.execute_script("return %s;" % _BING_EDITION_JS)
     if served and served != edition:
@@ -110,7 +110,7 @@ def bing_read_results(driver):
 def bing_search(driver, query, edition="cn", pages=1, tries=3):
     """Run query on 国内版 ("cn") or 国际版 ("int"), return the rows of pages 1..pages, deduped by url.
 
-    Paging is &first=11, 21, … and nothing else, so pages are walked only while the served marker moves —
+    Paging is &first= with a fixed step and nothing else, so pages are walked only while the served marker moves —
     when Bing answers page 1 for page 1, every first= would hand the same page back.
     """
     rows = []

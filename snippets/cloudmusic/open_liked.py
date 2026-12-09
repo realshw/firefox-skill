@@ -19,7 +19,7 @@ def _cloudmusic_check_on_liked(driver):
 def cloudmusic_open_liked(driver):
     """Click through to 我喜欢的音乐 until its toolbar is there.
 
-    "我喜欢的音乐" appears in several nodes — take the sidebar one (x < 240). Clicks right after a cold load
+    "我喜欢的音乐" appears in several nodes — take the sidebar one. Clicks right after a cold load
     are swallowed and handles go stale during hydration, so every check runs through JS and the click is retried.
     """
     deadline = time.time() + 30

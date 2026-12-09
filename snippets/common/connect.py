@@ -43,8 +43,8 @@ def connect(reuse=True, port=2828):
     # The session keeps whichever tab it landed on - a fresh attach may be on the page the user is reading,
     # and a reused driver was left wherever the last block put it. Neither opens a blank tab for nobody: a
     # snippet that loads a page asks common/site_tab.py for a tab of its own. The line below names the tab.
-    # No page-load ceiling: if a single resource never loads, driver.get() and every command after it
-    # get stuck. Reused drivers may carry a timeout a snippet raised, so both are set either way.
+    # A page-load ceiling, so a single resource that never loads cannot leave driver.get() and every command
+    # after it stuck. Reused drivers may carry a timeout a snippet raised, so both are set either way.
     driver.set_page_load_timeout(30)
     driver.set_script_timeout(30)
     # about:* tabs yield no title/url, so the state line must not be able to kill the attach.

@@ -24,8 +24,8 @@ def _github_build_pull_url(url_or_num, slug):
 def github_read_pull(driver, url_or_num, slug=None, body_limit=6000, comment_limit=1200):
     """Print and return {title, state, body, comments, url} for a PR.
 
-    Reuses issues.py's github_read_thread(driver): PR pages still render the classic timeline while issues
-    render React.
+    Reuses issues.py's github_read_thread(driver): PR pages render the classic timeline while issues render
+    React.
     """
     url = _github_build_pull_url(url_or_num, slug)
     goto(driver, url)

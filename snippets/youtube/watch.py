@@ -10,7 +10,7 @@ _YOUTUBE_ID = re.compile(r"(?:v=|/shorts/|/live/|youtu\.be/|/embed/)([A-Za-z0-9_
 
 
 def youtube_get_video_id(url_or_id):
-    """11-char id from any YouTube url shape, or the bare id passed through."""
+    """The video id from any YouTube url shape, or the bare id passed through."""
     m = _YOUTUBE_ID.search(url_or_id)
     return m.group(1) if m else url_or_id.strip()
 

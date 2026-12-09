@@ -4,7 +4,7 @@ import unicodedata
 
 
 def width(text):
-    """Display columns taken by text: '%-14s' counts characters, a terminal counts columns, and CJK is two."""
+    """Display columns taken by text, not characters: a terminal counts columns, and CJK is two."""
     return sum(2 if unicodedata.east_asian_width(c) in 'WF' else 1 for c in str(text))
 
 

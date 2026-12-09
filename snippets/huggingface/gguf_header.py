@@ -26,7 +26,7 @@ _GGUF_SCALAR = {
 def hf_range_bytes(driver, path, start=0, length=600000, hub="huggingface", timeout=180):
     """The first `length` bytes of a hub file at byte offset `start`, as bytes.
 
-    Hub blobs answer Range requests with 206, so a small range of a 4-bit GGUF's metadata is all that moves —
+    Hub blobs answer Range requests with 206, so a small range of a GGUF's metadata is all that moves —
     the alternative is a multi-GB download just to see `general.architecture`. The tab must already be on the
     hub's origin (goto(hf_hub_url()) first); the bytes are base64'd inside the page because execute_script
     cannot hand back an ArrayBuffer, and String.fromCharCode is applied in chunks so a large range cannot blow

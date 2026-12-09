@@ -90,14 +90,15 @@ Check what is already there, one path at a time:
 
 ```bash
 scripts/help.py snippets
-scripts/help.py snippets/bilibili
-scripts/help.py snippets/bilibili/api.py
+scripts/help.py snippets/bing
+scripts/help.py snippets/bing/search.py
 ```
 
 Exec a block, then read the print it leaves:
 
 ```bash
 scripts/exec.py <<'PY'
-print(driver.current_url)
+exec(open("snippets/bing/search.py").read())
+bing_print_results(bing_search(driver, "selenium python"), n=3)
 PY
 ```

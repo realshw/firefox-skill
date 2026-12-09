@@ -42,8 +42,7 @@ def debian_unsubscribe(driver, list_name, address, dry_run=True):
     wait_js(driver,
             "document.body.innerText.length>0 && !document.querySelector('form[action*=\"subscribe.pl\"]')",
             timeout=30)
-    # The answer is the whole body now: take it once it has stopped changing, which is the form's own deadline
-    # and a second of pause in one call.
+    # The answer is the whole body: take it once it has stopped changing, which is the form's own deadline.
     answer = wait_js_stable(driver, "return document.body.innerText.trim()", timeout=10, tick=0.5, block=True)
     print("DEBIAN: %s | %s" % (driver.current_url, answer.splitlines()[0] if answer else ""))
     return answer

@@ -9,7 +9,7 @@ _CLOUDMUSIC_RADAR_JS = 'return document.body.innerText.includes("反复聆听你
 def cloudmusic_open_radar(driver):
     """Open 私人漫游; it counts as open when that description line shows.
 
-    The visible title is a plain span — the h1 is a 0×0 hidden copy, so it is no use as the check.
+    The visible title is a plain span — the h1 is a hidden copy, so it is no use as the check.
     """
     if not driver.execute_script(_CLOUDMUSIC_RADAR_JS):
         cloudmusic_open_rec(driver)
