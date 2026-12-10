@@ -12,6 +12,20 @@ _CLOUDMUSIC_CLOCK_JS = ("(function(){const f = document.querySelector('footer');
                         ".map(e => e.innerText.trim());"
                         " return t.length ? t[0] : null;})()")
 
+# The button is clicked from inside the page: a sticky 操作 bar sits over the list header while it animates out
+# (`.sticky-oper-exit-active`), and a WebDriver click is hit-tested against that overlay and refused.
+_CLOUDMUSIC_PLAY_ALL_JS = """
+const norm = s => s.replace(/\\s+/g, ' ').trim();
+const hits = [...document.querySelectorAll('body *')].filter(e => norm(e.textContent) === '播放全部'
+    && e.getBoundingClientRect().width > 0);
+if (!hits.length) return false;
+// The innermost element carrying just that label: every wrapper around it matches the same text.
+const leaf = hits.filter(e => !hits.some(o => o !== e && e.contains(o)));
+if (!leaf.length) return false;
+leaf[0].click();
+return true;
+"""
+
 
 def _cloudmusic_find_play_icon(driver):
     els = [
@@ -38,7 +52,8 @@ def cloudmusic_play_all(driver):
     els = [e for e in driver.find_elements("xpath", '//*[contains(text(), "播放全部")]') if e.is_displayed()]
     if not els:
         raise RuntimeError("播放全部 button not found")
-    els[0].click()
+    if not wait_js(driver, as_expr(_CLOUDMUSIC_PLAY_ALL_JS), 15):
+        raise RuntimeError("播放全部 button not clickable")
     if not wait_js(driver, "!!document.querySelector('footer span[aria-label=pause]')", 15):
         raise RuntimeError("the pause icon never appeared in the mini bar")
     first = _cloudmusic_read_clock(driver)
