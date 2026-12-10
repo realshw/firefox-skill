@@ -8,7 +8,8 @@
 The source is parsed, never imported or run, so this works on a snippet that would need a browser. The
 docstring a file opens with is what answers "is there already a snippet for this?", and the same parse
 hands back every non-private function's signature and docstring. Every folder's heading is the docstring of
-its __init__.py, which holds nothing else.
+its __init__.py, which holds nothing else. Several paths are listed in the order given, a blank line between
+them, so asking about four snippets costs one word per argument instead of four separate runs.
 """
 
 import ast
@@ -19,11 +20,14 @@ PROG = pathlib.Path(__file__).name
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 INIT = "__init__.py"
 
-USAGE = f"""usage: {PROG} <path>
+USAGE = f"""usage: {PROG} <path>...
 
   snippets/                  the sites, what each covers, and how many snippets it holds
   snippets/<site>/           the site's heading, then each .py file with the docstring it opens with
   snippets/<site>/<file>.py  each non-private function in it, with its signature and docstring
+
+Prints the paths in the order given, a blank line between them, and exits with the worst status of them —
+so one unreadable path does not hide the listing of the next.
 
 Prints paths relative to the skill root, so a line copies straight into
 exec(open("<path>").read()) from a block, whatever directory you ran it in."""
@@ -155,28 +159,38 @@ def list_callables(path):
     return 0
 
 
-def main():
-    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
-        print(USAGE)
-        return 0
-    if len(sys.argv) != 2:
-        print(USAGE, file=sys.stderr)
-        return 2
-    target = pathlib.Path(sys.argv[1])
+def list_path(arg):
+    """One path's listing, whichever of the three kinds it is; 0 on success, 1 when it cannot be listed."""
+    target = pathlib.Path(arg)
     if not target.exists():
         target = ROOT / target  # a skill-root path typed from another directory
     target = target.resolve()
     if not target.exists():
-        return fail(f"no such path: {sys.argv[1]}")
+        return fail(f"no such path: {arg}")
     if target.is_file():
         if target.suffix != ".py":
-            return fail(f"not a .py file: {sys.argv[1]}")
+            return fail(f"not a .py file: {arg}")
         return list_callables(target)
     if snippets_in(target) or heading(target):
         return list_snippets(target)
     if any(d.is_dir() for d in target.iterdir()):
         return list_sites(target)
-    return fail(f"nothing to list under {sys.argv[1]} — no .py files and no subdirectories")
+    return fail(f"nothing to list under {arg} — no .py files and no subdirectories")
+
+
+def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print(USAGE)
+        return 0
+    if len(sys.argv) < 2:
+        print(USAGE, file=sys.stderr)
+        return 2
+    status = 0
+    for i, arg in enumerate(sys.argv[1:]):
+        if i:
+            print()  # a blank line, or the last row of one listing reads as the next file's first
+        status = max(status, list_path(arg))
+    return status
 
 
 if __name__ == "__main__":
