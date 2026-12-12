@@ -7,14 +7,14 @@ usage: scripts/help.py <path>...
   snippets/<site>/           the site's heading, then each .py file with the docstring it opens with
   snippets/<site>/<file>.py  each non-private function in it, with its signature and docstring
 
-Several paths are listed in the order given, a blank line between them, so asking about four snippets costs
-one word per argument instead of four separate runs. It exits with the worst status of them — so one
-unreadable path does not hide the listing of the next.
+Several paths are listed in the order given, a blank line between them, so several paths cost one argument
+each instead of one run each. It exits with the worst status of them — so one unreadable path does not hide
+the listing of the next.
 
 The source is parsed, never imported or run, so this works on a snippet that would need a browser. The
 docstring a file opens with is what answers "is there already a snippet for this?", and the same parse
 hands back every non-private function's signature and docstring. Every folder's heading is the docstring of
-its __init__.py, which holds nothing else.
+its __init__.py.
 
 Prints paths relative to the skill root, so a line copies straight into
 exec(open("<path>").read()) from a block, whatever directory you ran it in.
@@ -111,8 +111,7 @@ def signature(name, node):
 def list_sites(directory):
     """One row per subdirectory: its name, how many snippets it holds, and the heading it carries.
 
-    Both leading columns are padded to their widest row, counts right-aligned, so every heading starts in the
-    same column.
+    Both leading columns are padded to their widest row, so every heading starts in the same column.
     """
     sites = sorted(d for d in directory.iterdir() if d.is_dir() and not d.name.startswith("."))
     rows = [(site, len(snippets_in(site))) for site in sites]

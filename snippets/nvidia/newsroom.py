@@ -9,8 +9,8 @@ NVIDIA_NEWSROOM = "https://nvidianews.nvidia.com/news"
 
 _NVIDIA_COUNT_JS = "document.querySelectorAll('.index-item').length"
 
-# Each card is article.index-item: .index-item-text-info-date holds the date, h3 a the title, and the
-# .index-item-text-description the summary — the card holds no <p>.
+# Cards are index-item articles. A video-teaser card keeps its link outside the usual title block, hence
+# the fallback below.
 NVIDIA_INDEX_JS = r"""
 const clean = s => (s || '').replace(/\s+/g, ' ').trim();
 const out = [];

@@ -13,9 +13,9 @@ def bilibili_verify_ids(driver, baseline):
     baseline is a bilibili_dump_all dict or its JSON path; folders are matched by id, so a rename is not read as
     one folder emptied and another filled. bilibili_verify_reorg's cheap sibling: the same comparison by folder
     id, but from bilibili_read_folder_ids instead of a page-by-page dump, so it costs one request per folder and
-    keeps answering when resource/list is 412. Trade-off: ids carry no titles, so a lost entry is reported by
-    avid alone — `where` names the folder each lost or new avid sits in, and bilibili_verify_reorg is the one
-    that names the video.
+    keeps answering when resource/list is blocked. Trade-off: ids carry no titles, so a lost entry is reported
+    by avid alone — `where` names the folder each lost or new avid sits in, and bilibili_verify_reorg is the
+    one that names the video.
 
     `new` is no failure and can fire on a clean reorg: ids lists an entry resource/list hides (see
     bilibili_read_folder_ids), so a dump baseline cannot hold it. dup is forgiven when the baseline already

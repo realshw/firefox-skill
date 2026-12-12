@@ -10,7 +10,7 @@ GITLAB_BOT_TEXT = "not a bot"
 
 
 def gitlab_raw_url(project, path, ref="main", host="gitlab.archlinux.org"):
-    """https://<host>/<group>/<project>/-/raw/<ref>/<path> — the only form that serves text/plain."""
+    """https://<host>/<group>/<project>/-/raw/<ref>/<path> — the form that serves text/plain."""
     return "https://%s/%s/-/raw/%s/%s" % (host, project.strip("/"), ref, path.lstrip("/"))
 
 

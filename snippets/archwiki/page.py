@@ -11,7 +11,7 @@ def archwiki_open_page(driver, title, timeout=30):
     """Load an article by title (spaces or underscores); returns the page text.
 
     Titles are /title/With_Underscores (spaces normalize). Read .mw-parser-output through
-    common/page_sections.py; MediaWiki wraps headings in div.mw-heading so [edit] never leaks into the h2.
+    common/page_sections.py.
     """
     goto(driver, "https://wiki.archlinux.org/title/" + quote(title.strip().replace(" ", "_"), safe="_()/:.-"))
     wait_js(driver, "!!document.querySelector('.mw-parser-output')", timeout)

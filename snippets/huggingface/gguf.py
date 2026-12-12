@@ -3,7 +3,7 @@
 import json
 import re
 
-# 同一个 API 布局：镜像站只是 huggingface.co 的反向代理，/api/models/... 也一起镜像了
+# Both hubs serve the same /api layout; only the origin differs.
 HUGGINGFACE_HUBS = {
     'huggingface': 'https://huggingface.co',
     'mirror': 'https://hf-mirror.com',
@@ -54,8 +54,8 @@ def hf_repo_files(driver, repo, revision='main', hub='huggingface', kind='models
     """Every file path in a repo at a revision — the call llama.cpp's -hf makes.
 
     /api/models/<repo>/tree/<rev>?recursive=true returns both directories and files, and only 'file' entries
-    carry a path worth downloading. huggingface.co caps a page at a fixed entry count and llama.cpp does not
-    follow the Link header either, so a repo bigger than that comes back truncated here too.
+    carry a path worth downloading. The tree endpoint pages its answer and llama.cpp does not follow the Link
+    header either, so a very large repo comes back truncated here too.
     """
     tree = hf_api_get(driver, '/api/%s/%s/tree/%s?recursive=true' % (kind, repo, revision), hub=hub)
     return [item['path'] for item in tree if item.get('type') == 'file']

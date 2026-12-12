@@ -8,8 +8,8 @@ exec(open("snippets/common/wait.py").read())
 STEAM_WORKSHOP_BROWSE = "https://steamcommunity.com/workshop/browse/"
 STEAM_APPID_GARRYSMOD = 4000
 
-# The browse page uses hashed class names, so the card is found by its link and its title read off the cover
-# image's alt — .workshopItemTitle returns no matches.
+# The browse page's class names are hashed, so a card is found by its link and titled from the cover
+# image's alt.
 _STEAM_CARD_JS = r"""
 const clean = s => (s || '').replace(/\s+/g, ' ').trim();
 const cards = new Map();
@@ -37,9 +37,9 @@ return m ? m[1] : '';
 
 _STEAM_DETAIL_JS = r"""
 const clean = s => (s || '').replace(/[\u00a0\s]+/g, ' ').trim();
-// The right-hand stat table flattens into innerText as labels-then-values: "Content Type:\u00a0Addon" keeps its
-// value on the same line, while "File Size / Posted / Updated" sit on three lines above their three values.
-// So the sizes are read as one fixed group, never by asking each label for the next line.
+// The stat table flattens into innerText as labels then values: some keep their value on the same line,
+// while File Size / Posted / Updated sit on three lines above their three values. So the sizes are read as
+// one group, never by asking each label for the next line.
 const txt = document.body.innerText.replace(/\u00a0/g, ' ');
 const one = re => { const m = txt.match(re); return m ? clean(m[1]) : ''; };
 const sizes = txt.match(/File Size\nPosted\nUpdated\n([^\n]+)\n([^\n]+)\n([^\n]+)/);
@@ -88,7 +88,7 @@ def steam_read_workshop_items(driver):
     """The cards on the current browse page as [{title, url, author, extra, thumb}].
 
     Cards are found by their filedetails link because every layout class is a hash; the title is the cover
-    image's alt, which survives a layout rename better than any heading selector.
+    image's alt rather than a heading selector.
     """
     return driver.execute_script("return (function(){%s})();" % _STEAM_CARD_JS) or []
 

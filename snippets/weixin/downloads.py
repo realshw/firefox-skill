@@ -24,9 +24,9 @@ def _weixin_open(driver, url, timeout=25):
 def weixin_open_linux_page(driver):
     """Load linux.weixin.qq.com and return the version the page advertises.
 
-    That string is the release series, not the build: the packages behind it carry a fourth field, and the
-    page never shows it. The page mounts before its links do, so the wait is on a[href*=WeChatLinux], not on
-    body text — the version node lands first and would let a caller read a page that has no package urls yet.
+    That string is the release series, not the build. The page mounts before its links do, so the wait is on
+    a[href*=WeChatLinux], not on body text — the version node lands first and would let a caller read a page
+    that has no package urls yet.
     """
     _weixin_open(driver, WEIXIN_LINUX_URL)
     if "wait_js" in globals():
@@ -39,8 +39,7 @@ def weixin_download_packages(driver):
 
     Architecture comes from the file name, never from the section heading — the headings are localized and
     their leaves are icon nodes. Format is the extension, and not every arch ships every format. The urls are
-    versionless — the CDN path overwrites one file per arch+format, so an older build can only come from a
-    third-party archive, not from this page.
+    versionless, so an older build cannot be read from this page.
     """
     rows = driver.execute_script("""
     return [...document.querySelectorAll('a[href*="WeChatLinux"]')].map(a => a.href);

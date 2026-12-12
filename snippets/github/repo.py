@@ -20,7 +20,7 @@ def github_read_repo_info(driver):
     """Current repo page as a dict.
 
     data-testid is stable, class names are CSS modules with a per-build hash — match the module prefix with
-    [class*=...]. The description is p[class*="SidebarAbout-module"].
+    [class*=...] rather than the whole name.
     """
     js = """
     const t = s => { const e = document.querySelector(s); return e ? e.innerText.trim() : ''; };

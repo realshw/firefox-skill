@@ -10,10 +10,9 @@ exec(open("snippets/common/wait.py").read())
 def github_read_in_tab(driver, url, settle=1.2, timeout=30):
     """Load url in a tab of its own, return (body_text, content_type), then switch back.
 
-    File contents cannot be fetch()ed (/raw/ 302s to raw.githubusercontent.com without CORS; a credentialed
-    api.github.com call loses the login and hits the unauthenticated rate limit), so this *navigates* a tab
-    and reads document.body — Firefox renders text/plain in a <pre> — leaving the fetched page open like any
-    other.
+    File contents cannot be fetch()ed (the raw url redirects cross-origin, and an API call loses the login),
+    so this *navigates* a tab and reads document.body — Firefox renders text/plain in a <pre> — leaving the
+    fetched page open like any other.
     Firefox discards an unloaded background tab, handle and all, so the way back is not guaranteed: stay on
     whatever is left rather than raising after a read that already succeeded.
     """

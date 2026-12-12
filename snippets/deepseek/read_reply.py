@@ -38,10 +38,10 @@ DEEPSEEK_REPLY_PATH = os.path.join(tempfile.gettempdir(), 'deepseek_reply.txt')
 def deepseek_read_reply(driver, since=0.0):
     """Read the last reply; `since` is the return value of deepseek_send_message() when one was just sent.
 
-    Completion: while generating the composer's round button is a stop control, done flips it back to disabled
-    + the send paper-plane — but the submit spinner also reads disabled. Counting clean ticks to outlast that
-    spinner costs extra seconds per read; instead the previous reply's exact text is vetoed briefly after the
-    send stamp, so fewer ticks suffice. The done flag and text growth coincide.
+    Completion: while generating the composer's round button is a stop control, done flips it back to
+    disabled — but the submit spinner also reads disabled. Counting clean ticks to outlast that spinner costs
+    extra seconds per read; instead the previous reply's exact text is vetoed briefly after the send stamp, so
+    fewer ticks suffice. The done flag and text growth coincide.
     """
     if time.time() - since < 5:
         prev = driver.execute_script(DEEPSEEK_JS_TEXT)

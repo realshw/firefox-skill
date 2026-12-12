@@ -6,7 +6,7 @@ from selenium.common.exceptions import NoSuchWindowException, WebDriverException
 
 
 def _bare(host):
-    """The host without its leading "www.", the only name two urls fold on."""
+    """The host without its leading "www" prefix."""
     return host[4:] if host.startswith("www.") else host
 
 
@@ -15,9 +15,8 @@ def site_tab(driver, url):
 
     Every snippet that loads a page hands its url here first, so the page the user is reading keeps its url:
     the tab already on that host is reused (a second call in the same snippet costs nothing), anything else
-    gets a tab of its own. Hosts are compared whole, so wiki.archlinux.org is not archlinux.org and
-    netflix.com is not x.com; only a leading "www." folds, and a url with no host raises rather
-    than navigate whichever tab is at hand.
+    gets a tab of its own. Hosts are compared whole, so a subdomain never folds into its parent; only a
+    leading "www." folds, and a url with no host raises rather than navigate whichever tab is at hand.
     """
     host = _bare(urlsplit(url).hostname or "")
     if not host:

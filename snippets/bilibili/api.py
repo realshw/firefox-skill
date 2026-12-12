@@ -84,9 +84,8 @@ def bilibili_read_folder_ids(driver, media_id):
     """One folder's entries as [{id, type}] from /x/v3/fav/resource/ids — no paging, cheap enough to re-pull
     the whole account for a verify. Two traps: a PGC type-24 entry is never in this list, and the endpoint
     shows an entry resource/list hides — a favourite whose video is gone still counts in media_count yet is
-    on no page of the list, so the two counts can differ with nothing lost. Its real use is a 412: risk
-    control blocks resource/list alone after a full-account dump, while list-all, view and ids keep answering
-    200, so a verify need not wait."""
+    on no page of the list, so the two counts can differ with nothing lost. Its real use is a verify that
+    still answers when resource/list is blocked: this route is separate, so it need not wait on it."""
     return bilibili_get_api(driver, '/x/v3/fav/resource/ids', media_id=media_id).get('data') or []
 
 

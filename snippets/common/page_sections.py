@@ -16,7 +16,7 @@ def page_text(driver, out_path=None):
 def headings(driver, tags=("h1", "h2", "h3", "h4")):
     """Every heading on the page as [(tag, text)] in document order.
 
-    Headings are walked as *elements*, never by text offset — the TOC repeats every heading verbatim.
+    Headings are walked as *elements*, never by text offset.
     """
     js = ("return [...document.querySelectorAll('" + ",".join(tags) + "')]"
           ".map(h => [h.tagName, h.innerText.trim()]).filter(x => x[1])")
@@ -60,10 +60,9 @@ return out.join('\\n').trim();
 
 
 def section(driver, name, limit=2000, show=True):
-    """Text of one section by heading text; falls back to text slicing (last hit — TOC comes first).
+    """Text of one section by heading text; falls back to text slicing.
 
-    The walk climbs out of heading-only wrappers (MediaWiki's div.mw-heading) and a section includes its
-    subsections.
+    The walk climbs out of heading-only wrappers, and a section includes its subsections.
     """
     body = driver.execute_script(_SECTION_JS, name)
     if body is None:

@@ -97,8 +97,8 @@ def github_read_thread(driver, timeout=30):
 def github_list_issues(driver, slug, state='open', limit=25, timeout=30):
     """Print and return [{num, title, url, time}] for one state of a repo's issues.
 
-    Rows are React children (data-testid issue-listitem-title-link / issue-activity-timestamp); filtering
-    needs ?q=is%3Aissue+is%3Aclosed, because ?state=closed just reloads the open list.
+    Rows are React children (data-testid issue-listitem-title-link / issue-activity-timestamp); the state
+    filter rides in ?q=, not ?state=.
     """
     goto(driver, "https://github.com/" + slug.strip("/") + "/issues?q=is%3Aissue+is%3A" + state)
     wait_js(driver, "!!document.querySelector('[data-testid=\"issue-listitem-title-link\"]')", timeout)
@@ -182,10 +182,9 @@ def github_append_body(driver, url_or_num, text, slug=None, timeout=60):
 def github_post_comment(driver, url_or_num, text, slug=None, timeout=60, dry_run=False):
     """Post text as a new comment on an issue, then reload and prove it is in the thread.
 
-    The page's Markdown textarea is the comment box, and its submit is the last enabled "Comment" button —
-    "Close with comment" keeps its own pair just above. dry_run=True only checks the box is there - nothing
-    is typed and nothing is sent, so it is safe on an issue the caller is not ready to post to. Returns the
-    comment dict when it lands."""
+    The page's Markdown textarea is the comment box, and its submit is the last enabled "Comment" button.
+    dry_run=True only checks the box is there - nothing is typed and nothing is sent, so it is safe on an
+    issue the caller is not ready to post to. Returns the comment dict when it lands."""
     url = _github_build_issue_url(url_or_num, slug)
     goto(driver, url)
     github_read_thread(driver, timeout)
@@ -216,10 +215,9 @@ def github_post_comment(driver, url_or_num, text, slug=None, timeout=60, dry_run
 def github_close_issue(driver, url_or_num, slug=None, timeout=30, dry_run=False):
     """Close an issue and prove the header reads Closed; return the reloaded thread.
 
-    The button reads "Close issue" only while the issue is open, and that slot becomes "Reopen issue"
-    once it is closed - so the state label, not the button, is what the wait checks. Closed issues come
-    back untouched with ALREADY_CLOSED, which makes a re-run harmless, and dry_run=True reports the
-    button without clicking it.
+    The state label, not the button, is what the wait checks: the button is gone once the issue is closed.
+    Closed issues come back untouched with ALREADY_CLOSED, which makes a re-run harmless, and dry_run=True
+    reports the button without clicking it.
     """
     url = _github_build_issue_url(url_or_num, slug)
     goto(driver, url)

@@ -10,7 +10,8 @@ usage: scripts/exec.py <<'PY' ... PY      (the block comes from stdin)
 The block runs in the REPL's globals, so the browser session survives between runs, and travels through
 send-keys as one base64 line (send-keys mangles literal newlines). Raised exceptions print their traceback
 and exit 1, and sys.last_exc keeps the exception for a later block to inspect. Blocks run in the REPL's cwd,
-the skill root, so the `exec(open("snippets/..."))` lines a snippet starts with find their files.
+not exec.py's, so a snippet's `exec(open("snippets/..."))` lines resolve against wherever that REPL was
+started.
 
 COWORK_TARGET and COWORK_TIMEOUT override the tmux window and the wait; a block is refused while the pane
 is not at its ">>>" prompt.
@@ -94,8 +95,8 @@ def main():
     if tail is None:
         return fail(f"cannot read {TARGET} - is tmux still running?")
     if tail != ">>>":
-        return fail(f"{TARGET} is not at the '>>>' prompt - a block is still running, so nothing was "
-                    f"sent; try again later.")
+        return fail(f"{TARGET} is not at the '>>>' prompt - a block is still running, so nothing was sent; "
+                    f"try again later.")
 
     socket.setdefaulttimeout(TIMEOUT)
     with socket.create_server(("127.0.0.1", 0)) as server:

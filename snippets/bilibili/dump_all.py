@@ -16,9 +16,8 @@ def bilibili_dump_all(driver, out_path=None):
 
     The whole account in one call, which is what every reshuffle starts from. The extra fields are what
     deciding "what is this video" needs; for tags as well, hand a slice of this to bilibili_fetch_video_meta.
-    Dead entries stay behind under the exact title 已失效视频 and bilibili_remove_from_folder takes them out:
-    such an entry usually has an empty upper.name, but not always, so the title is the check — and type 24
-    never reports an upper at all.
+    Dead entries stay behind under a fixed title, and bilibili_remove_from_folder takes them out. The title
+    is the check, not an empty upper.name: an upper may be missing for other reasons too.
     """
     out_path = out_path or BILIBILI_DEFAULT_OUT
     out, dead, seen = {}, [], defaultdict(list)

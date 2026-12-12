@@ -9,8 +9,8 @@ def llamacpp_parse_hf_spec(spec):
     """'org/model' or 'org/model:quant' -> (repo, tag).
 
     llama.cpp splits on every ':' and keeps parts[0] as the repo and the last part as the tag, then demands
-    exactly two path segments, so a bare 'model' throws "invalid HF repo format, expected <user>/<model>[:quant]".
-    Copied urls are not accepted either: 'https://huggingface.co/org/model' splits into 'https' and the rest.
+    exactly two path segments, so a bare 'model' fails as an invalid repo format. A copied url is not a spec
+    either: 'https://huggingface.co/org/model' splits into 'https' and the rest.
     """
     parts = spec.split(':')
     repo, tag = parts[0], (parts[-1] if len(parts) > 1 else '')
@@ -20,8 +20,8 @@ def llamacpp_parse_hf_spec(spec):
 
 
 def llamacpp_cache_dir():
-    """Where -hf lands the weights: LLAMA_CACHE, else HF_HUB_CACHE, HUGGINGFACE_HUB_CACHE, HF_HOME/hub,
-    XDG_CACHE_HOME/huggingface/hub, ~/.cache/huggingface/hub.
+    """Where -hf lands the weights: the first of llama.cpp's cache env vars that is set, else
+    ~/.cache/huggingface/hub.
 
     Same <org>--<name>/snapshots/<commit> layout as huggingface_hub, so it shares blobs with `hf download`
     and pip-installed `from_pretrained`, symlinks and all.

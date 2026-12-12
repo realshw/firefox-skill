@@ -26,8 +26,7 @@ if (ok) ok.click();
 def gmail_send_button(driver):
     """The visible Send key, or None while the compose has not finished mounting.
 
-    Its label is the state: "Send" on a fresh compose, "Send (Ctrl-Enter)" where the shortcut is advertised,
-    and "Send and archive" inside an open conversation — the caller prints what it found instead of assuming.
+    Its aria-label is the state; the caller prints what it found instead of assuming.
     """
     return driver.execute_script(_GMAIL_SEND_JS)
 

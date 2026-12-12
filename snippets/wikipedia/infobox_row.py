@@ -11,10 +11,10 @@ def wikipedia_read_infobox_row(driver, label, flags=re.I, timeout=15):
     """Print and return the infobox row whose label matches `label` (a regex), as {"label", "value", "rows"}.
 
     The row-wise read for "who is the CEO of X": table.infobox holds one <tr> per field, th.infobox-label
-    the name and td.infobox-data the value, which stacks office-holders on separate lines — the current one
-    first, with "(interim)"/"(acting)" and the other posts written inline. Every matching row is returned in
-    "rows", so a "Key people" answer keeps the whole list and not the first name found. The label is matched
-    against the th's text, never the whole infobox: "CEO" appears in many values ("former CEO of Cooley").
+    the name and td.infobox-data the value, which stacks office-holders on separate lines with their role
+    written inline. Every matching row is returned in "rows", so a "Key people" answer keeps the whole
+    list and not the first name found. The label is matched against the th's text, never the whole infobox:
+    "CEO" appears in many values ("former CEO of Cooley").
     Missing rows print NO INFOBOX ROW and return {"label": ..., "value": "", "rows": []} — an article
     whose infobox has no such field says nothing about who holds the post, so read the lead and body next.
     """

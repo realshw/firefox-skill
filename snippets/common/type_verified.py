@@ -82,7 +82,7 @@ def composer(driver, selector=None, timeout=20):
     """The visible field to type into: contenteditable, or whatever selector the site needs.
 
     The field mounts a beat after readyState, so wait for it rather than failing a load in progress. selector
-    picks it: contenteditable by default, "textarea" for DeepSeek.
+    picks it; contenteditable by default.
     """
     sel = selector or "[contenteditable='true']"
     el, _ = wait_value(lambda: next((e for e in driver.find_elements("css selector", sel) if e.is_displayed()), None),
