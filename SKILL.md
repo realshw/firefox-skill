@@ -48,6 +48,7 @@ description: >-
 - [`connect()`](snippets/common/connect.py) attaches to the running Firefox.
 - [`reattach()`](snippets/common/reattach.py) reconnects after a dead session or a lost window.
 - Reuse the session's `driver`; don't attach again in each block.
+- Never start a browser of your own; the session's Firefox is the only one.
 
 ### Respecting the tabs
 
