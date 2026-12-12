@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """exec.py — pipe one Python block into the live REPL and echo what it printed.
 
+usage: scripts/exec.py <<'PY' ... PY      (the block comes from stdin)
+
     scripts/exec.py <<'PY'
     print(driver.current_url)
     PY
@@ -75,19 +77,17 @@ def pane_tail(target):
 
 def read_block():
     """The block from stdin; None when stdin is a tty, i.e. nothing was piped in."""
-    if sys.stdin.isatty():
-        print(f"usage: {PROG} <<'PY' ... PY   (the block comes from stdin)", file=sys.stderr)
-        return None
-
-    return sys.stdin.buffer.read()
+    return None if sys.stdin.isatty() else sys.stdin.buffer.read()
 
 
 def main():
-    if len(sys.argv) > 1:
-        return fail("takes no arguments - the block comes from stdin")
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print(__doc__.strip())
+        return 0
 
-    block = read_block()
-    if block is None:
+    block = None if len(sys.argv) > 1 else read_block()
+    if block is None:  # a usage error either way: an argument, or nothing piped in
+        print(__doc__.strip(), file=sys.stderr)  # the heading docstring is the usage text
         return 2
 
     tail = pane_tail(TARGET)
