@@ -12,8 +12,8 @@ _CLOUDMUSIC_CLOCK_JS = ("(function(){const f = document.querySelector('footer');
                         ".map(e => e.innerText.trim());"
                         " return t.length ? t[0] : null;})()")
 
-# The button is clicked from inside the page: a sticky 操作 bar sits over the list header while it animates out
-# (`.sticky-oper-exit-active`), and a WebDriver click is hit-tested against that overlay and refused.
+# The button is clicked from inside the page: a sticky 操作 bar sits over the list header while it animates out,
+# and a WebDriver click is hit-tested against that overlay and refused.
 _CLOUDMUSIC_PLAY_ALL_JS = """
 const norm = s => s.replace(/\\s+/g, ' ').trim();
 const hits = [...document.querySelectorAll('body *')].filter(e => norm(e.textContent) === '播放全部'

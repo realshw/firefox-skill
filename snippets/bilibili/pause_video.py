@@ -9,9 +9,9 @@ exec(open("snippets/common/wait.py").read())
 def bilibili_pause_video(driver):
     """Leave the video paused; prints PAUSED, ALREADY_PAUSED or PAUSE_FAILED.
 
-    Either /video/ or /bangumi/play/ (covers PGC movies/series) counts; mirrors resume_playback.py. The click
-    has to be a real WebDriver one to count as the user gesture (a JS click may not), and paused flips
-    asynchronously, so wait for it rather than re-reading a fixed delay later.
+    Either /video/ or /bangumi/play/ (covers PGC movies/series) counts. The click has to be a real WebDriver
+    one to count as the user gesture (a JS click may not), and paused flips asynchronously, so wait for it
+    rather than re-reading a fixed delay later.
     """
     state_js = r"""
     const v = document.querySelector('video');

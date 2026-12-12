@@ -38,8 +38,7 @@ def cloudmusic_read_rec_cards(driver):
 
     The grid is lazily scrolled: playlists, per-genre 每日推荐 and 私人漫游 look alike and cards nest, so collect
     by text, dedupe, and keep only cards right of the sidebar. The document does not grow: scroll
-    [class*=AppScrollContainer] by most of a viewport and restore scrollTop. The row of brand-new cards
-    under the top edge is what says the grid has re-rendered.
+    [class*=AppScrollContainer] by most of a viewport and restore scrollTop.
     """
     orig = driver.execute_script(
         "const c = document.querySelector('[class*=AppScrollContainer]'); return c ? c.scrollTop : 0;")

@@ -71,13 +71,12 @@ def bing_goto_search(driver, query, edition="cn", page=1, timeout=20):
 
     The two editions share one endpoint: cn.bing.com serves 国内版 by default and 国际版 once the ENSEARCH
     cookie is BENVER=1. The &ensearch=0/1 param is what writes that cookie, so it goes on every request — a
-    bare url keeps whichever edition the jar already holds — and #est_switch says which one won: est_cn/est_en,
-    the live one carrying est_selected. When that disagrees, write the cookie and load once more.
-    www.bing.com has answered with an empty shell (no #b_results at all), so 国际版 is cn.bing.com +
-    ensearch=1, not www.
+    bare url keeps whichever edition the jar already holds — and the edition switch says which one won. When
+    it disagrees, write the cookie and load once more. www.bing.com can answer with an empty shell, so 国际版
+    is cn.bing.com + ensearch=1, not www.
 
-    Returns the .sb_pagS marker, never the requested page number: a jar that has been through Bing's rdr=1
-    redirect flow answers every first= with page 1 again.
+    Returns the page marker, never the requested page number: a jar that has been through Bing's redirect
+    flow answers every first= with page 1 again.
     """
     if edition not in BING_EDITIONS:
         raise ValueError("edition is 'cn' or 'int', not %r" % (edition, ))
@@ -102,8 +101,8 @@ def bing_goto_search(driver, query, edition="cn", page=1, timeout=20):
 def bing_read_results(driver):
     """The organic cards on the current SERP as [{title, snippet, date, site, cite, url}].
 
-    Results are #b_results > li.b_algo: h2 > a is the target, div.b_caption p the snippet and its leading
-    "date ·" segment is a date rather than text, .tptt the site name, cite the display url.
+    A snippet's leading "date ·" segment is a date rather than text, cut out only when it really parses as
+    one; the site name and display url are carried separately.
     """
     rows = driver.execute_script(BING_EXTRACT_JS) or []
     return [r for r in rows if r["title"] and (r["url"] or "").startswith("http")]

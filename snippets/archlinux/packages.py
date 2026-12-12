@@ -31,7 +31,7 @@ def archlinux_search(driver, query, limit=10, timeout=30):
 def archlinux_read_info(driver, url_or_name, repo='extra', arch='x86_64', timeout=30, quiet=False):
     r"""Open a package page (full url, or name + repo/arch) and return its fields as a dict.
 
-    That detail page is a Key:\tValue definition list (name/version are the h2, not lines).
+    That detail page is a key/value definition list; name and version come from the h2, not its lines.
     """
     url = url_or_name if url_or_name.startswith("http") else \
         "https://archlinux.org/packages/%s/%s/%s/" % (repo, arch, url_or_name)

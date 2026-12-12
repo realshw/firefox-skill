@@ -107,8 +107,6 @@ def gmail_reply(driver, body="", dry_run=True, files=None, timeout=20):
         gmail_discard(driver)
         print("GMAIL_REPLY: dry_run - draft discarded, nothing sent")
         return False
-    # The split button on a reply can read "Send and archive", which archives the thread as part of the
-    # send - printed, never assumed.
     button = gmail_send_button(driver)
     print("GMAIL_REPLY: sending via %r" % button.get_attribute("aria-label"))
     button.click()

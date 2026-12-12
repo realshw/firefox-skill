@@ -24,10 +24,9 @@ def gmail_compose(driver, to, subject, body, dry_run=True, files=None, timeout=2
     """Fill a fresh compose with (to, subject, body); send it, or discard it when dry_run.
 
     Gmail's compose button and fields are addressed by aria-label, which survives the class-name churn. The
-    recipient needs Enter after send_keys or Gmail leaves the text uncommitted and refuses to send. The primary
-    button of a fresh compose reads "Send (Ctrl-Enter)"; a reply made from inside an open conversation may
-    read "Send and archive" instead, so the label is printed before it is clicked. `files` are local
-    paths uploaded before the send key is pressed; gmail_attach() returns only once every chip shows.
+    recipient needs Enter after send_keys or Gmail leaves the text uncommitted and refuses to send. The send
+    button's label changes with the compose it belongs to, so it is printed before it is clicked. `files` are
+    local paths uploaded before the send key is pressed; gmail_attach() returns only once every chip shows.
     """
     site_tab(driver, GMAIL_BASE)
     if not driver.execute_script("""

@@ -18,7 +18,7 @@ fetch(url, {credentials: 'include', headers: {'Accept': 'application/json'}})
   .catch(e => cb('ERR:' + e));
 """
 
-# common/download.cpp: the sidecar kinds its -hf plan fills in, and the substring each is spotted by
+# The sidecar kinds its -hf plan fills in, and the substring each is spotted by
 HUGGINGFACE_SIDECAR_KEYWORDS = ('mmproj', 'mtp-', 'dflash-', 'eagle3-', 'dspark-')
 
 _GGUF_SPLIT_RE = re.compile(r'^(.+)-([0-9]{5})-of-([0-9]{5})$', re.I)
@@ -51,7 +51,7 @@ def hf_api_get(driver, path, hub='huggingface', timeout=60):
 
 
 def hf_repo_files(driver, repo, revision='main', hub='huggingface', kind='models'):
-    """Every file path in a repo at a revision — the call llama.cpp's -hf makes (hf-cache.cpp get_repo_files).
+    """Every file path in a repo at a revision — the call llama.cpp's -hf makes.
 
     /api/models/<repo>/tree/<rev>?recursive=true returns both directories and files, and only 'file' entries
     carry a path worth downloading. huggingface.co caps a page at a fixed entry count and llama.cpp does not
@@ -62,7 +62,7 @@ def hf_repo_files(driver, repo, revision='main', hub='huggingface', kind='models
 
 
 def gguf_split_info(path):
-    """{'prefix', 'tag', 'index', 'count'} for a .gguf path, or None — port of get_gguf_split_info.
+    """{'prefix', 'tag', 'index', 'count'} for a .gguf path, or None.
 
     '-00001-of-00002' collapses into prefix (tag included), index and count; the tag is the last [-._0-9A-Z]
     run before '.gguf' upper-cased, so 'model-Q4_K_M.gguf' -> Q4_K_M and a bare 'model.gguf' -> ''. Every
@@ -100,12 +100,12 @@ def gguf_is_model(path):
 
 
 def hf_pick_gguf(files, tag=''):
-    """The one GGUF llama.cpp's -hf would load from a repo's file list — port of find_best_model.
+    """The one GGUF llama.cpp's -hf would load from a repo's file list.
 
-    tag matches as a whole filename token, case-insensitively, so ':F16' never matches a *BF16* file — that
-    regex (^|[-./])TAG[.-] is the whole reason a doomed ':q4' does not silently load a different quant. With
-    no tag the order is Q4_K_M, then Q8_0, and only then the first model file — the --help text stops short of
-    that middle step. Of a -00001-of-00002 set only the first shard is ever returned. Returns '' if no model.
+    tag matches as a whole filename token, case-insensitively: ':F16' never matches a *BF16* file, and a
+    doomed ':q4' does not silently load a different quant. With no tag the order is Q4_K_M, then Q8_0, then
+    the first model file. Of a -00001-of-00002 set only the first shard is ever returned. Returns '' if no
+    model.
     """
     for t in ([tag] if tag else ['Q4_K_M', 'Q8_0']):
         pattern = re.compile(r'(^|[-./])' + re.escape(t) + r'[.-]', re.I)
@@ -127,7 +127,7 @@ def hf_pick_gguf(files, tag=''):
 
 
 def hf_pick_sidecar(files, model, keyword, tag=''):
-    """The mmproj/mtp/dflash/eagle3/dspark file that belongs to model — port of find_best_sibling.
+    """The mmproj/mtp/dflash/eagle3/dspark file that belongs to model.
 
     Candidates must sit in the model's own directory, so a repo that keeps mmproj files for several models
     never hands the wrong projector to this one. Ties go to an exact '-TAG.' match, then to the quantisation

@@ -122,8 +122,8 @@ def gguf_arch(driver, repo, path=None, limit=600000, hub="huggingface", kind="mo
     """The architecture string llama.cpp reports for a repo's GGUF — `general.architecture`, plus its hyperparameters.
 
     Returns {'path', 'architecture', 'hyper': {suffix: value}} where hyper is every '<arch>.*' key with the
-    prefix stripped. This is the field every viewer (llama.cpp, Ollama, LM Studio, the hub's own GGUF widget)
-    labels a model by, so a model whose config.json says "llama" shows up as llama here too.
+    prefix stripped. This is the field every viewer labels a model by, so it can differ from what config.json
+    says.
     """
     head = gguf_header(driver, repo, path, limit, hub=hub, kind=kind)
     arch = head["kv"].get("general.architecture", "")

@@ -13,14 +13,14 @@ def bilibili_verify_ids(driver, baseline):
     baseline is a bilibili_dump_all dict or its JSON path; folders are matched by id, so a rename is not read as
     one folder emptied and another filled. bilibili_verify_reorg's cheap sibling: the same comparison by folder
     id, but from bilibili_read_folder_ids instead of a page-by-page dump, so it costs one request per folder and
-    keeps answering when resource/list is 412 (risk control blocks that one endpoint alone; list-all, view and
-    ids still answer 200). Trade-off: ids carry no titles, so a lost entry is reported by avid alone — `where`
-    names the folder each lost or new avid sits in, and bilibili_verify_reorg is the one that names the video.
+    keeps answering when resource/list is 412. Trade-off: ids carry no titles, so a lost entry is reported by
+    avid alone — `where` names the folder each lost or new avid sits in, and bilibili_verify_reorg is the one
+    that names the video.
 
-    `new` is no failure and can fire on a clean reorg: the ids endpoint shows an entry resource/list hides (a
-    favourite whose video was deleted still counts in media_count yet is on no page of the list), so a dump
-    baseline cannot hold it. dup is forgiven when the baseline already held that avid twice, the rule
-    bilibili_verify_reorg applies — a duplicate predating this reorg does not fail it.
+    `new` is no failure and can fire on a clean reorg: ids lists an entry resource/list hides (see
+    bilibili_read_folder_ids), so a dump baseline cannot hold it. dup is forgiven when the baseline already
+    held that avid twice, the rule bilibili_verify_reorg applies — a duplicate predating this reorg does not
+    fail it.
     """
     if isinstance(baseline, str):
         baseline = json.load(open(baseline))
@@ -39,7 +39,7 @@ def bilibili_verify_ids(driver, baseline):
     dup = [a for a, n in Counter(now_flat).items() if n > 1]
     before_dup = {a for a, n in Counter(before_flat).items() if n > 1}
     # The folder each lost or new avid sits in, answered here: the point of pulling ids is to act on the
-    # verdict, and a caller left to find the folder itself pays the same 27 requests over again.
+    # verdict, and a caller left to find the folder itself pays for those requests over again.
     where = {
         'lost': {
             a: [t for t, ids in before.values() if a in ids]

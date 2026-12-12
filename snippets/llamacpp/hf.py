@@ -6,7 +6,7 @@ exec(open("snippets/huggingface/gguf.py").read())
 
 
 def llamacpp_parse_hf_spec(spec):
-    """'org/model' or 'org/model:quant' -> (repo, tag) — port of common_download_split_repo_tag.
+    """'org/model' or 'org/model:quant' -> (repo, tag).
 
     llama.cpp splits on every ':' and keeps parts[0] as the repo and the last part as the tag, then demands
     exactly two path segments, so a bare 'model' throws "invalid HF repo format, expected <user>/<model>[:quant]".
@@ -21,7 +21,7 @@ def llamacpp_parse_hf_spec(spec):
 
 def llamacpp_cache_dir():
     """Where -hf lands the weights: LLAMA_CACHE, else HF_HUB_CACHE, HUGGINGFACE_HUB_CACHE, HF_HOME/hub,
-    XDG_CACHE_HOME/huggingface/hub, ~/.cache/huggingface/hub — the order in hf-cache.cpp.
+    XDG_CACHE_HOME/huggingface/hub, ~/.cache/huggingface/hub.
 
     Same <org>--<name>/snapshots/<commit> layout as huggingface_hub, so it shares blobs with `hf download`
     and pip-installed `from_pretrained`, symlinks and all.
@@ -43,8 +43,8 @@ def llamacpp_cache_dir():
 def llamacpp_cached_files(repo, cache_dir=None):
     """The repo's files already on disk at refs/main, the list --offline resolves against.
 
-    Cached repos that the API no longer answers for still work, because get_cached_files() reads this same
-    snapshot tree; nothing here touches the network.
+    Cached repos that the API no longer answers for still work, because llama.cpp reads this same snapshot
+    tree; nothing here touches the network.
     """
     repo_path = os.path.join(cache_dir or llamacpp_cache_dir(), 'models--' + repo.replace('/', '--'))
     refs = os.path.join(repo_path, 'refs')
@@ -73,7 +73,7 @@ def llamacpp_cached_files(repo, cache_dir=None):
 def llamacpp_hf_plan(driver, spec, hub='mirror', hf_file='', revision='main', cache_dir=None):
     """{spec, repo, tag, hub, primary, shards, mmproj, mtp, ..., preset, cached} for a -hf spec.
 
-    Mirrors common_download_get_hf_plan: hf_file overrides the tag and must match a path in the repo exactly,
+    Mirrors llama.cpp's plan: hf_file overrides the tag and must match a path in the repo exactly,
     a root preset.ini means router mode and suppresses everything else, and the shards of a split model are
     every file sharing its prefix. 'cached' says which of these are already on disk, i.e. what --offline sees.
     """
