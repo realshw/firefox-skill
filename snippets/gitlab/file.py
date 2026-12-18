@@ -1,0 +1,49 @@
+"""Read a file from a GitLab repo as plain text."""
+
+import os
+
+exec(open("snippets/common/navigate.py").read())
+exec(open("snippets/common/output.py").read())
+
+GITLAB_BOT_TEXT = "not a bot"
+
+
+def gitlab_raw_url(project, path, ref="main", host="gitlab.archlinux.org"):
+    """https://<host>/<group>/<project>/-/raw/<ref>/<path>; the form that serves text/plain."""
+    return "https://%s/%s/-/raw/%s/%s" % (host, project.strip("/"), ref, path.lstrip("/"))
+
+
+def _gitlab_settle(driver, timeout=90):
+    return wait_js(driver,
+                   "document.title.indexOf(%r) === -1 && document.readyState === "
+                   "'complete'" % GITLAB_BOT_TEXT,
+                   timeout,
+                   tick=1)
+
+
+def gitlab_read_file(driver, project, path, ref="main", out_path=None, host="gitlab.archlinux.org", preview=0):
+    """Load one repo file in a tab; return its text, optionally writing it to out_path.
+
+    Raw URLs on archlinux.org sit behind an Anubis proof-of-work interstitial ("Making sure you're not a
+    bot!"). goto() absorbs a timeout while the challenge is still being solved, and the bot page is
+    text/html; wait for the title to lose "bot" before trusting the body. The tab stays on the fetched
+    file, as github_read_in_tab() leaves it.
+    """
+    url = gitlab_raw_url(project, path, ref, host)
+    goto(driver, url)
+    if not _gitlab_settle(driver):
+        print("NO_FILE:", url, "-> still on the challenge page")
+        return ""
+    body = driver.find_element("tag name", "body")
+    text = body.text
+    ctype = driver.execute_script("return document.contentType || ''")
+    if ctype and not ctype.startswith("text/plain"):
+        print("NO_FILE:", url, "->", ctype, "not text/plain (wrong path or ref?)")
+        return ""
+    if out_path:
+        os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+        save_text(text + "\n", out_path)
+    print("FILE:", project.strip("/") + "/" + path + " @" + ref, "->", len(text), "chars", "(" + (ctype or "?") + ")")
+    if preview:
+        print(text[:preview])
+    return text
