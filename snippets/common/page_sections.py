@@ -96,3 +96,22 @@ def count(driver, *terms):
     t = page_text(driver).lower()
     for term in terms:
         print("%-14s x%d" % (term, t.count(term.lower())))
+
+
+def lines_find(driver, pattern, text=None, limit=30, width=300):
+    """Print and return page lines matching regex `pattern`, with whitespace collapsed per line.
+
+    text, if given, replaces the page read for callers that already hold the settled text; at most
+    `limit` lines print, while every matching line is returned.
+    """
+    t = page_text(driver) if text is None else text
+    rx = re.compile(pattern, re.I) if isinstance(pattern, str) else pattern
+    hits = []
+    for raw in t.splitlines():
+        line = re.sub(r"\s+", " ", raw).strip()
+        if line and rx.search(line):
+            hits.append(line)
+            if len(hits) <= limit:
+                print("-", line[:width])
+    print("LINES", len(hits))
+    return hits
