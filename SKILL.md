@@ -1,6 +1,6 @@
 ---
 name: firefox-use
-description: Automate the session's live Firefox with Selenium. Use for any task that reaches the web, including fact checks, page reads, verification, and any request you would otherwise send with curl or wget, even a one-off GET.
+description: Automate the session's live Firefox with Selenium for any task that reaches the web, including fact checks or one-off requests you would otherwise send with curl or wget.
 ---
 
 ## Terminology
@@ -19,7 +19,6 @@ description: Automate the session's live Firefox with Selenium. Use for any task
 
 - Run `scripts/help.py snippets` for site names and headings.
 - Run `scripts/help.py snippets/<site>` for heading, snippet paths, docstrings.
-- Run `scripts/help.py snippets/common` for shared helpers the same way.
 - Run `scripts/help.py snippets/<site>/<file>.py` for public callables: signature, docstring.
 
 ## Exec: one block in, read the print
@@ -79,9 +78,12 @@ description: Automate the session's live Firefox with Selenium. Use for any task
 
 ## Example
 
-Run a Bing search, then read the print it leaves:
+List helpers, then search Bing and print the top 3 results:
 
 ```bash
+scripts/help.py snippets/common
+scripts/help.py snippets/bing
+
 scripts/exec.py <<'PY'
 exec(open("snippets/bing/search.py").read())
 bing_print_results(bing_search(driver, "hello world"), n=3)
